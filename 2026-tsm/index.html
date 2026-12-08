@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>TSM · Точка табака</title>
+<title>KT&amp;G TSM Лента / Точка табака</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@ a{color:var(--o)}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .hw{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
 .logo{font-weight:700;color:var(--o);font-size:18px;text-decoration:none;white-space:nowrap}
-.logo small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
+.logo small{color:var(--t);font-weight:600;font-size:14px;margin-left:8px}
 nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--t);padding:7px 10px;border-radius:8px}
 nav a.on{background:var(--o2);color:var(--o)}
@@ -76,13 +76,18 @@ table.sk th:first-child{text-align:left}
 .lib .card img{width:100%;max-height:520px;object-fit:contain;display:block;margin:6px 0 10px;cursor:zoom-in}
 .spec{font-size:12.5px;color:var(--mut)}
 .leaf img{width:100%;border:1px solid var(--line);border-radius:8px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pk img{width:100%;display:block;background:#fff;border-radius:8px;cursor:zoom-in}
+.pfam{border:1.5px solid var(--o);border-radius:14px;padding:12px;margin-bottom:14px;background:#fff}
+.pfam h3{margin:0 0 10px;font-size:16px;color:var(--o)}
+.pfam h3 small{color:var(--mut);font-weight:500;font-size:12.5px}
 .btn{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px;margin-top:12px}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
 .zoom img{max-width:100%;max-height:100%;background:#fff}
 .zoom.on{display:flex}
 .foot{font-size:11.5px;color:var(--mut);margin:18px 2px 30px}
 .back{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px}
-@media(max-width:720px){.hw{flex-wrap:wrap;padding:10px 12px;gap:6px}nav{width:100%;margin-left:0}nav a{flex:1;text-align:center}.two{grid-template-columns:1fr}.pg img{max-width:280px}.codes{grid-template-columns:1fr 1fr}.codes .code.main{grid-column:1/-1}.kp .v{font-size:16px}nav a{padding:7px 4px;font-size:12.5px}.logo small{display:none}}
+@media(max-width:720px){.hw{flex-wrap:wrap;padding:10px 12px;gap:6px}nav{width:100%;margin-left:0}nav a{flex:1;text-align:center}.two{grid-template-columns:1fr}.pg img{max-width:280px}.codes{grid-template-columns:1fr 1fr}.codes .code.main{grid-column:1/-1}.kp .v{font-size:16px}nav a{padding:7px 4px;font-size:12.5px}.logo small{font-size:13px}}
 .tasks ol{margin:0;padding:0;list-style:none;counter-reset:t}
 .tasks li{counter-increment:t;position:relative;padding:7px 0 7px 38px;border-top:1px solid var(--line);font-size:14px}
 .tasks li:first-child{border-top:0}
@@ -93,7 +98,7 @@ table.sk th:first-child{text-align:left}
 </head>
 <body>
 <header><div class="hw">
-  <a class="logo" href="#/">KT&amp;G · TSM<small>Точка табака · декабрь 2026</small></a>
+  <a class="logo" href="#/">KT&amp;G TSM<small>Лента / Точка табака</small></a>
   <nav><a href="#/" data-n="home">Точки</a><a href="#/planograms" data-n="pg">Планограммы</a><a href="#/leaflet" data-n="lf">Листовка</a></nav>
 </div></header>
 <main id="app"></main>
@@ -238,8 +243,6 @@ function point(g){
       ${kpi(ser)}
       <div class="legend"><span><i style="background:#C9C9C9"></i>Категория, пачки</span><span><i style="background:#F25B21"></i>Доля KT&amp;G, %</span></div>
       ${chart(ser.map(v=>v?v.qc:null), {color:'#C9C9C9', line: ser.map(v=>v?v.sh:null)})}
-      <div class="legend" style="margin-top:12px"><span><i style="background:#F25B21"></i>KT&amp;G, пачки</span></div>
-      ${chart(ser.map(v=>v?v.qk:null), {color:'#F25B21'})}
       <p class="meta">Скан-данные сети за ${mlab(DATA.months[0])}–${mlab(DATA.months[DATA.months.length-1])}.</p>
     </div>
     <div class="card"><h2>Планограмма${cab?' · '+PG[cab].t:''}</h2>
@@ -270,11 +273,13 @@ function planograms(){
 }
 function leaflet(){
   nav('lf');
-  app.innerHTML = `<h1>Листовка · Точка табака</h1>
-    <div class="card leaf"><img src="${ASSET('leaflet.jpg')}" alt="Листовка Точка табака" data-z>
-      <a class="btn" href="${ASSET('leaflet_A4x2.pdf')}" download="2026.12_Точка табака_шкаф KTG_A4x2.pdf">Скачать PDF для печати (A4, 2 листовки)</a>
-      <p class="meta">Ассортимент 22 SKU: ESSE 8, BOHEM 7, Garage 1, Blooming 3, Simple 3. Blooming и Simple — в процессе доставки в точки; при OOS заполни их места другими SKU KT&amp;G.</p></div>
-    <div class="card"><h2>По семьям</h2>${['esse','bohem','garage','blooming','simple'].map(k=>`<img src="${ASSET('fam_'+k+'.jpg')}" alt="${k}" style="width:100%;margin:6px 0;border:1.5px solid #F25B21;border-radius:10px;padding:6px;background:#fff" data-z>`).join('')}</div>`;
+  const F = [['ESSE','esse',8,''],['BOHEM','bohem',7,''],['Garage','garage',1,''],['Blooming','blooming',3,'в процессе доставки'],['Simple','simple',3,'в процессе доставки']];
+  app.innerHTML = `<h1>Ассортимент KT&amp;G · 22 SKU</h1>
+    <p class="meta">Blooming и Simple — в процессе доставки в точки; при OOS заполни их места другими SKU KT&amp;G. Нажми на пачку, чтобы увеличить.</p>
+    ${F.map(([t,k,n,sub]) => `<div class="pfam"><h3>${t} · ${n}${sub?` <small>· ${sub}</small>`:''}</h3>
+      <div class="pk">${Array.from({length:n},(_,i)=>`<img src="${ASSET('packs/'+k+'_'+(i+1)+'.jpg')}" alt="${t} ${i+1}" loading="lazy" data-z>`).join('')}</div></div>`).join('')}
+    <div class="card leaf"><h2>Листовка для печати</h2><img src="${ASSET('leaflet.jpg')}" alt="Листовка Точка табака" data-z>
+      <a class="btn" href="${ASSET('leaflet_A4x2.pdf')}" download="2026.12_Точка табака_шкаф KTG_A4x2.pdf">Скачать PDF для печати (A4, 2 листовки)</a></div>`;
   bindZoom(); window.scrollTo(0,0);
 }
 function bindZoom(){
