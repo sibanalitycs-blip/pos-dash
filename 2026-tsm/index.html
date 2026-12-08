@@ -31,6 +31,7 @@ input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 14px;bord
 input[type=search]:focus{border-color:var(--o)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
 .chip{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer}
+.tools a.chip{text-decoration:none;color:var(--o);border-color:var(--o)}
 .chip.on{background:var(--o);border-color:var(--o);color:#fff}
 .meta{font-size:12.5px;color:var(--mut);margin:10px 2px}
 ul.pl{list-style:none;margin:0;padding:0}
@@ -123,7 +124,7 @@ table.sk th:first-child{text-align:left}
 <body>
 <header><div class="hw">
   <a class="logo" href="#/">KT&amp;G TSM<small>Лента / Точка табака</small></a>
-  <nav><a href="#/" data-n="home">Точки</a><a href="#/planograms" data-n="pg">Планограммы</a><a href="#/leaflet" data-n="lf">Листовка</a></nav>
+  <nav><a href="#/" data-n="home">Точки</a><a href="#/planograms" data-n="pg">Планограммы</a><a href="#/leaflet" data-n="lf">Листовка</a><a href="#/contacts" data-n="ct">Контакты</a></nav>
 </div></header>
 <main id="app"></main>
 <div class="zoom" id="zoom"><img alt=""></div>
@@ -235,22 +236,21 @@ function assort(p){
     </table></div>`).join('') +
     `<p class="meta"><span class="dot" style="background:#1E8E5A"></span> продажи за 3 мес были · <span class="dot" style="background:#C0392B"></span> продаж нет — проверь наличие · <span class="dot" style="background:#DDD"></span> нет в скан-данных. Числа — пачки по скан-данным сети.</p>`;
 }
+const pgBlock = k => `<div class="pg"><img src="${ASSET('pg_'+k+'.jpg')}" alt="Планограмма ${PG[k].t}" data-z></div><p class="spec" style="text-align:center">${PG[k].t} · ${PG[k].s}</p>`;
+function codes(p){ return `<div class="codes">
+        <div class="code main"><div class="l">Golden ID — внеси в опросник</div><div class="v">${p.g}</div></div>
+        <div class="code"><div class="l">Internal Code</div><div class="v">${esc(p.i)}</div></div>
+        <div class="code"><div class="l">Chicago Code</div><div class="v">${esc(p.c)}</div></div>
+      </div>${p.note ? `<div class="warn"><b>Внимание:</b> ${esc(p.note)}</div>` : ''}`; }
 function point(g){
   nav('');
   const p = DATA.pts.find(x => x.g===g); if(!p){ app.innerHTML = '<p>Точка не найдена. <a href="#/">К списку</a></p>'; return; }
-  const ser = series(p), cab = PG[p.cab] ? p.cab : null, alt = p.alt && PG[p.alt] ? p.alt : null;
-  const pgBlock = k => `<div class="pg"><img src="${ASSET('pg_'+k+'.jpg')}" alt="Планограмма ${PG[k].t}" data-z></div><p class="spec" style="text-align:center">${PG[k].t} · ${PG[k].s}</p>`;
   app.innerHTML = `
     <a class="back" href="#/">← Все точки</a>
     <div class="card">
       <h1 style="margin-bottom:2px">${esc(p.addr)}</h1>
       <div class="meta" style="margin:0">${esc(p.city)} · ${esc(p.reg)} · Лента / Точка табака</div>
-      <div class="codes">
-        <div class="code main"><div class="l">Golden ID — внеси в опросник</div><div class="v">${p.g}</div></div>
-        <div class="code"><div class="l">Internal Code</div><div class="v">${esc(p.i)}</div></div>
-        <div class="code"><div class="l">Chicago Code</div><div class="v">${esc(p.c)}</div></div>
-      </div>
-      ${p.note ? `<div class="warn"><b>Внимание:</b> ${esc(p.note)}</div>` : ''}
+      ${codes(p)}
     </div>
     <div class="card tasks"><h2>Задачи на визит</h2>
       <ol>
@@ -266,25 +266,7 @@ function point(g){
       <div id="vst"></div>
       <a class="rbtn" href="#/r/${p.g}">Заполнить отчёт о визите →</a>
     </div>
-    <div class="card"><h2>Продажи за 12 месяцев</h2>
-      ${kpi(ser)}
-      <div class="legend"><span><i style="background:#C9C9C9"></i>Категория, пачки</span><span><i style="background:#F25B21"></i>Доля KT&amp;G, %</span></div>
-      ${chart(ser.map(v=>v?v.qc:null), {color:'#C9C9C9', line: ser.map(v=>v?v.sh:null)})}
-      <p class="meta">Скан-данные сети за ${mlab(DATA.months[0])}–${mlab(DATA.months[DATA.months.length-1])}.</p>
-    </div>
-    <div class="card"><h2>Планограмма${cab?' · '+PG[cab].t:''}</h2>
-      ${cab ? pgBlock(cab) : `<p class="meta">Для шкафа «${esc(p.cabRaw||'тип не указан')}» планограммы нет.</p>`}
-      ${alt && alt!==cab ? `<p class="meta" style="margin-top:14px">По файлу планограмм возможен другой шкаф:</p>${pgBlock(alt)}` : ''}
-    </div>
-    <div class="card"><h2>Ассортимент · 22 SKU</h2>
-      <p class="meta" style="margin-top:0">Мониторинг в опроснике по каждому SKU: <b>1</b> — есть, <b>0</b> — нет. Ассортимент KT&amp;G должен быть в шкафу KT&amp;G и в оборудовании конкурентов.</p>
-      ${assort(p)}
-    </div>
-    <div class="card"><h2>Листовка</h2>
-      <a href="#/leaflet"><img src="${ASSET('leaflet.jpg')}" alt="Листовка" style="width:100%;max-width:520px;border:1px solid #E6E6E6;border-radius:8px"></a>
-      <p class="meta">Продемонстрируй листовку и расскажи об ассортименте KT&amp;G.</p>
-    </div>
-    <p class="foot">Данные: ${esc(DATA.src)}. Сайт собран ${DATA.built}.</p>`;
+    `;
   bindZoom(); window.scrollTo(0,0); showVisit(p.g);
 }
 let VIS = null;
@@ -300,44 +282,75 @@ async function showVisit(g){
   if (!ENDPOINT) return;
   try { if (!VIS) { VIS = (await jsonp('')).visits || {}; }
     const v = VIS[g], el = document.getElementById('vst');
-    if (v && el) el.innerHTML = `<div class="visit">Последний отчёт: ${esc(v.date)} · заданий ${v.tasks} из 6 · SKU на выходе ${v.skuOut} из 22</div>`;
+    if (v && el) el.innerHTML = `<div class="visit">Последний отчёт: ${esc(v.date)} · заданий ${v.tasks} из ${TASK_T.length} · SKU на выходе ${v.skuOut} из 22</div>`;
   } catch(_){}
 }
-const SKUS = FAM.flatMap(([f, list]) => list.map(([nm]) => ({fam:f, name: f==='Garage' ? 'Гараж Классик' : (f==='BOHEM'?'Bohem':f)+' '+nm})));
-const R = {};
+const SKUS = FAM.flatMap(([f, list]) => list.map(([nm,key]) => ({fam:f, key, name: f==='Garage' ? 'Гараж Классик' : (f==='BOHEM'?'Bohem':f)+' '+nm})));
+const R = {}, PH_KINDS = ['overview','zone','cab'];
+let LASTR = null;  // точка, по которой открыт отчёт — для кнопки «Вернуться к отчёту»
 function rstate(g){
   if (!R[g]) { let d=null; try{ d=JSON.parse(localStorage.getItem('tsm-draft-'+g)); }catch(_){}
-    R[g] = d || {in:SKUS.map(()=>null), out:SKUS.map(()=>null), tasks:[false,false,false,false,false,false], comment:''};
-    R[g].photos = {zone:[], cab:[]}; }
+    if (d && (!d.tasks || d.tasks.length!==TASK_T.length)) d.tasks = TASK_T.map(()=>false);
+    R[g] = d || {in:SKUS.map(()=>null), out:SKUS.map(()=>null), tasks:TASK_T.map(()=>false), comment:''};
+    R[g].photos = {overview:[], zone:[], cab:[]}; R[g].phLoaded = false; }
   return R[g];
 }
+// Фото черновика храним в памяти браузера (IndexedDB): переживают перезагрузку страницы и закрытие вкладки
+const IDB = () => new Promise((ok, bad) => { try { const q = indexedDB.open('tsm', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('ph'); q.onsuccess = () => ok(q.result); q.onerror = () => bad(q.error); } catch(e){ bad(e); } });
+async function phSave(g){ try { const db = await IDB(); db.transaction('ph','readwrite').objectStore('ph').put(R[g].photos, g); } catch(_){} }
+async function phLoad(g){ try { const db = await IDB(); return await new Promise(ok => { const q = db.transaction('ph').objectStore('ph').get(g); q.onsuccess = () => ok(q.result||null); q.onerror = () => ok(null); }); } catch(_){ return null; } }
+async function phClear(g){ try { const db = await IDB(); db.transaction('ph','readwrite').objectStore('ph').delete(g); } catch(_){} }
 function saveDraft(g){ const s=R[g]; try{ localStorage.setItem('tsm-draft-'+g, JSON.stringify({in:s.in,out:s.out,tasks:s.tasks,comment:s.comment})); }catch(_){} }
 function skuTable(g, key){
-  const s = rstate(g); let fam='', h='';
+  const s = rstate(g), p = DATA.pts.find(x => x.g===g); let fam='', h='';
+  const dot = i => { if (key!=='in') return ''; const v = SKUS[i].key ? p.sku3[SKUS[i].key] : null, t = v ? v.reduce((a,b)=>a+b,0) : null;
+    return SKUS[i].key==null ? '<span class="dot" style="background:#DDD" title="нет в скан-данных"></span>'
+      : t>0 ? '<span class="dot" style="background:#1E8E5A" title="продажи за 3 мес были"></span>' : '<span class="dot" style="background:#C0392B" title="продаж 3 мес нет — проверь наличие"></span>'; };
   SKUS.forEach((k,i) => { if (k.fam!==fam){ fam=k.fam; h+=`<tr class="fh"><td colspan="2">${esc(fam)}</td></tr>`; }
     const v = s[key][i];
-    h += `<tr data-i="${i}"><td>${esc(k.name)}</td><td><span class="seg" data-k="${key}" data-i="${i}"><button class="${v===1?'on1':''}" data-v="1">1</button><button class="${v===0?'on0':''}" data-v="0">0</button></span></td></tr>`; });
+    h += `<tr data-i="${i}"><td>${dot(i)} ${esc(k.name)}</td><td><span class="seg" data-k="${key}" data-i="${i}"><button class="${v===1?'on1':''}" data-v="1">1</button><button class="${v===0?'on0':''}" data-v="0">0</button></span></td></tr>`; });
   return `<table class="sk2" id="t-${key}">${h}</table>`;
 }
-const TASK_T = ['Внёс в опросник код точки (Golden ID)','Сфотографировал прикассовую зону','Выложил продукцию KT&amp;G согласно планограмме','Проверил наличие всех 22 SKU','Сделал обзорное фото шкафа после выкладки','Продемонстрировал листовку и рассказал об ассортименте'];
+const TASK_T = ['Сфотографировал прикассовую зону','Выложил продукцию KT&amp;G согласно планограмме','Проверил наличие всех 22 SKU','Сделал фото выкладки после работы','Продемонстрировал листовку и рассказал об ассортименте'];
 function report(g){
   nav('');
   const p = DATA.pts.find(x => x.g===g); if(!p){ app.innerHTML = '<p>Точка не найдена. <a href="#/">К списку</a></p>'; return; }
   const s = rstate(g); let tsm=''; try{ tsm=localStorage.getItem('tsm-name')||''; }catch(_){}
+  const ser = series(p), cab = PG[p.cab] ? p.cab : null, alt = p.alt && PG[p.alt] ? p.alt : null;
+  LASTR = g;
   app.innerHTML = `<a class="back" href="#/p/${g}">← К точке</a>
     <div class="card"><h1 style="margin-bottom:2px">Отчёт о визите</h1>
-      <div class="meta" style="margin:0">${esc(p.addr)} · Golden ID <b>${p.g}</b> · шкаф ${esc(p.cab ? p.cab.replace('x',' × ') : '—')}</div></div>
+      <h2 style="color:var(--t);margin:6px 0 2px">${esc(p.addr)}</h2>
+      <div class="meta" style="margin:0">${esc(p.city)} · ${esc(p.reg)} · Лента / Точка табака · шкаф ${esc(p.cab ? p.cab.replace('x',' × ') : (p.cabRaw||'—'))}</div>
+      ${codes(p)}
+      <div class="tools" style="margin-top:12px"><a class="chip" href="#/planograms">Библиотека планограмм</a><a class="chip" href="#/leaflet">Листовка</a><a class="chip" href="#/contacts">Контакты</a></div>
+      <div class="rf" style="margin-top:12px"><input type="text" id="tsm" placeholder="TSM: фамилия и имя" value="${esc(tsm)}" autocomplete="name"></div>
+    </div>
     ${ENDPOINT ? '' : '<div class="msg err">Отправка пока не подключена — отчёт можно заполнить, но не отправить.</div>'}
-    <div class="card rf"><h2>TSM</h2><input type="text" id="tsm" placeholder="Фамилия и имя" value="${esc(tsm)}" autocomplete="name"></div>
-    <div class="card rf"><h2>1. Наличие SKU на входе <small>· до начала работы</small></h2>
-      <div class="tools"><button data-all="in" data-v="1">Все есть</button><button data-all="in" data-v="0">Все нет</button></div>${skuTable(g,'in')}</div>
-    <div class="card rf"><h2>2. Фото прикассовой зоны <small>· всё оборудование в кадре, до 3 фото</small></h2>
+    <div class="card"><h2>Продажи за 12 месяцев</h2>
+      ${kpi(ser)}
+      <div class="legend"><span><i style="background:#C9C9C9"></i>Категория, пачки</span><span><i style="background:#F25B21"></i>Доля KT&amp;G, %</span></div>
+      ${chart(ser.map(v=>v?v.qc:null), {color:'#C9C9C9', line: ser.map(v=>v?v.sh:null)})}
+      <p class="meta" style="margin-bottom:0">Скан-данные сети за ${mlab(DATA.months[0])}–${mlab(DATA.months[DATA.months.length-1])}.</p>
+    </div>
+    <div class="card rf"><h2>1. Обзорное фото точки <small>· вход и вид торгового зала, до 3 фото</small></h2>
+      <label class="pick">📷 Добавить фото<input type="file" accept="image/*" capture="environment" multiple hidden data-ph="overview"></label><div class="ph" id="ph-overview"></div></div>
+    <div class="card rf"><h2>2. Фото прикассовой зоны <small>· всё оборудование у касс в одном кадре, до 3 фото</small></h2>
       <label class="pick">📷 Добавить фото<input type="file" accept="image/*" capture="environment" multiple hidden data-ph="zone"></label><div class="ph" id="ph-zone"></div></div>
-    <div class="card rf"><h2>3. Задания</h2>${TASK_T.map((t,i)=>`<label class="chk"><input type="checkbox" data-t="${i}" ${s.tasks[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>
-    <div class="card rf"><h2>4. Наличие SKU на выходе <small>· после выкладки</small></h2>
-      <div class="tools"><button data-copy="1">Как на входе</button><button data-all="out" data-v="1">Все есть</button></div>${skuTable(g,'out')}</div>
-    <div class="card rf"><h2>5. Фото шкафа после выкладки <small>· видны все SKU KT&amp;G, до 3 фото</small></h2>
+    <div class="card"><h2>3. Планограмма${cab?' · '+PG[cab].t:''}</h2>
+      ${cab ? pgBlock(cab) : `<p class="meta">Для шкафа «${esc(p.cabRaw||'тип не указан')}» планограммы нет — смотри <a href="#/planograms">библиотеку</a>.</p>`}
+      ${alt && alt!==cab ? `<p class="meta" style="margin-top:14px">По файлу планограмм возможен другой шкаф:</p>${pgBlock(alt)}` : ''}
+    </div>
+    <div class="card rf"><h2>4. Наличие SKU на входе <small>· до начала работы</small></h2>
+      <p class="meta" style="margin-top:0"><span class="dot" style="background:#1E8E5A"></span> продажи за 3 мес были · <span class="dot" style="background:#C0392B"></span> продаж нет — проверь в первую очередь · <span class="dot" style="background:#DDD"></span> нет в скан-данных</p>
+      <div class="tools"><button data-all="in" data-v="1">Все есть</button><button data-all="in" data-v="0">Все нет</button></div>${skuTable(g,'in')}</div>
+    <div class="card rf"><h2>5. Фото выкладки на выходе <small>· видны все SKU KT&amp;G, до 3 фото</small></h2>
       <label class="pick">📷 Добавить фото<input type="file" accept="image/*" capture="environment" multiple hidden data-ph="cab"></label><div class="ph" id="ph-cab"></div></div>
+    <div class="card rf"><h2>6. Наличие SKU на выходе <small>· после выкладки</small></h2>
+      <div class="tools"><button data-copy="1">Как на входе</button><button data-all="out" data-v="1">Все есть</button></div>${skuTable(g,'out')}</div>
+    <div class="card rf"><h2>7. Задания</h2>${TASK_T.map((t,i)=>`<label class="chk"><input type="checkbox" data-t="${i}" ${s.tasks[i]?'checked':''}><span>${t}</span></label>`).join('')}
+      <div class="must"><b>!!!</b><span>Ассортимент KT&amp;G должен быть в шкафу KT&amp;G, а также в оборудовании конкурентов</span></div></div>
     <div class="card rf"><h2>Комментарий</h2><textarea id="cm" rows="3" placeholder="Например: SKU нет на складе, шкаф другого типа">${esc(s.comment)}</textarea>
       <label class="chk" style="border-top:0"><input type="checkbox" id="tst"><span>Тестовая отправка</span></label>
       <button class="send" id="snd">Отправить отчёт</button><div id="res"></div></div>`;
@@ -352,13 +365,16 @@ function report(g){
   document.getElementById('cm').oninput = e => { s.comment = e.target.value; saveDraft(g); };
   document.getElementById('tsm').oninput = e => { try{ localStorage.setItem('tsm-name', e.target.value); }catch(_){} };
   const drawPh = kind => { document.getElementById('ph-'+kind).innerHTML = s.photos[kind].map((b,i)=>`<div><img src="data:image/jpeg;base64,${b}"><button data-del="${kind}:${i}">×</button></div>`).join('');
-    app.querySelectorAll('[data-del]').forEach(x => x.onclick = () => { const [k,i]=x.dataset.del.split(':'); s.photos[k].splice(+i,1); drawPh(k); }); };
-  drawPh('zone'); drawPh('cab');
+    app.querySelectorAll('[data-del]').forEach(x => x.onclick = () => { const [k,i]=x.dataset.del.split(':'); s.photos[k].splice(+i,1); drawPh(k); phSave(g); }); };
+  PH_KINDS.forEach(drawPh);
+  if (!s.phLoaded) phLoad(g).then(d => { s.phLoaded = true; if (d) { PH_KINDS.forEach(k => { if (!s.photos[k].length && d[k]) s.photos[k] = d[k]; });
+    if (location.hash==='#/r/'+g) PH_KINDS.forEach(drawPh); } });
   app.querySelectorAll('[data-ph]').forEach(inp => inp.onchange = async () => { const kind = inp.dataset.ph;
     for (const f of inp.files) { if (s.photos[kind].length>=3) break; try { s.photos[kind].push(await shrink(f)); } catch(_){} }
-    inp.value=''; drawPh(kind); });
+    inp.value=''; drawPh(kind); phSave(g); });
   document.getElementById('snd').onclick = () => send(p, s);
-  window.scrollTo(0,0);
+  window.scrollTo(0, s.scroll||0);
+  window.onscroll = () => { if (location.hash==='#/r/'+g) s.scroll = window.scrollY; };
 }
 function shrink(file){ return new Promise((ok, bad) => { const img = new Image(), u = URL.createObjectURL(file);
   img.onload = () => { const k = Math.min(1, 1280/Math.max(img.width,img.height)), c = document.createElement('canvas');
@@ -372,8 +388,9 @@ async function send(p, s){
   const missIn = s.in.map((v,i)=>v==null?i:-1).filter(i=>i>=0), missOut = s.out.map((v,i)=>v==null?i:-1).filter(i=>i>=0);
   if (missIn.length) errs.push(`наличие на входе не отмечено у ${missIn.length} SKU`);
   if (missOut.length) errs.push(`наличие на выходе не отмечено у ${missOut.length} SKU`);
+  if (!s.photos.overview.length) errs.push('нет обзорного фото точки');
   if (!s.photos.zone.length) errs.push('нет фото прикассовой зоны');
-  if (!s.photos.cab.length) errs.push('нет фото шкафа после выкладки');
+  if (!s.photos.cab.length) errs.push('нет фото выкладки на выходе');
   missIn.forEach(i => document.querySelector(`#t-in tr[data-i="${i}"]`).classList.add('miss'));
   missOut.forEach(i => document.querySelector(`#t-out tr[data-i="${i}"]`).classList.add('miss'));
   if (errs.length) { res.innerHTML = `<div class="msg err">Не отправлено: ${errs.join('; ')}.</div>`; return; }
@@ -382,7 +399,7 @@ async function send(p, s){
   const body = { g:p.g, i:p.i, city:p.city, addr:p.addr, cab:p.cab ? p.cab.replace('x','×') : (p.cabRaw||''), tsm,
     date: `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}`, tasks:s.tasks,
     skus: SKUS.map((k,i)=>({fam:k.fam, name:k.name, in:s.in[i], out:s.out[i]})),
-    photos: [...s.photos.zone.map(b=>({kind:'zone',b64:b})), ...s.photos.cab.map(b=>({kind:'cab',b64:b}))],
+    photos: PH_KINDS.flatMap(k => s.photos[k].map(b=>({kind:k,b64:b}))),
     comment: s.comment||'', test: document.getElementById('tst').checked };
   body.cid = p.g + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
   btn.disabled = true; btn.textContent = 'Отправляю…'; res.innerHTML = '';
@@ -394,7 +411,7 @@ async function send(p, s){
     await new Promise(r => setTimeout(r, k ? 3000 : 2000));
     try { const j = await jsonp('check=' + encodeURIComponent(body.cid));
       if (j.found) { res.innerHTML = `<div class="msg ok">Отчёт принят · ${esc(j.id)}</div>`;
-        try{ localStorage.removeItem('tsm-draft-'+p.g); }catch(_){} delete R[p.g]; VIS = null;
+        try{ localStorage.removeItem('tsm-draft-'+p.g); }catch(_){} phClear(p.g); delete R[p.g]; VIS = null; LASTR = null;
         btn.textContent = 'Отправлено ✓'; return; } } catch(_){}
   }
   res.innerHTML = '<div class="msg err">Отчёт ушёл, но подтверждение не пришло за 30 секунд. Повторно не отправляй: через пару минут открой карточку точки — там появится отметка о визите. Если её нет, напиши руководителю.</div>';
@@ -403,7 +420,7 @@ async function send(p, s){
 function planograms(){
   nav('pg');
   const cnt = {}; DATA.pts.forEach(p => cnt[p.cab] = (cnt[p.cab]||0)+1);
-  app.innerHTML = `<h1>Библиотека планограмм</h1>
+  app.innerHTML = `${backBar()}<h1>Библиотека планограмм</h1>
     <p class="meta">Шкафы KT&amp;G в Точке табака. Ассортимент для всех шкафов — 22 SKU (<a href="#/leaflet">листовка</a>). Нажми на схему, чтобы увеличить.</p>
     <div class="lib">${Object.entries(PG).map(([k,v]) => `<div class="card"><h2>${v.t}</h2>
       <span class="badge ${cnt[k]?'':'g'}">${cnt[k]||0} точек TSM</span>
@@ -414,7 +431,7 @@ function planograms(){
 function leaflet(){
   nav('lf');
   const F = [['ESSE','esse',8,''],['BOHEM','bohem',7,''],['Garage','garage',1,''],['Blooming','blooming',3,'в процессе доставки'],['Simple','simple',3,'в процессе доставки']];
-  app.innerHTML = `<h1>Ассортимент KT&amp;G · 22 SKU</h1>
+  app.innerHTML = `${backBar()}<h1>Ассортимент KT&amp;G · 22 SKU</h1>
     <p class="meta">Blooming и Simple — в процессе доставки в точки; при OOS заполни их места другими SKU KT&amp;G. Нажми на пачку, чтобы увеличить.</p>
     ${F.map(([t,k,n,sub]) => `<div class="pfam"><h3>${t} · ${n}${sub?` <small>· ${sub}</small>`:''}</h3>
       <div class="pk">${Array.from({length:n},(_,i)=>`<img src="${ASSET('packs/'+k+'_'+(i+1)+'.jpg')}" alt="${t} ${i+1}" loading="lazy" data-z>`).join('')}</div></div>`).join('')}
@@ -422,17 +439,28 @@ function leaflet(){
       <a class="btn" href="${ASSET('leaflet_A4x2.pdf')}" download="2026.12_Точка табака_шкаф KTG_A4x2.pdf">Скачать PDF для печати (A4, 2 листовки)</a></div>`;
   bindZoom(); window.scrollTo(0,0);
 }
+const backBar = () => LASTR && DATA.pts.find(x=>x.g===LASTR) ? `<a class="rbtn" style="margin:0 0 14px" href="#/r/${LASTR}">← Вернуться к отчёту · ${esc(DATA.pts.find(x=>x.g===LASTR).addr)}</a>` : '';
+const CONTACTS = [['Ответственный за Ленту','Сергей В.','+79162107669','+7 916 210-76-69'],['Ответственный за проект','Сергей Б.','+79630856776','+7 963 085-67-76']];
+function contacts(){
+  nav('ct');
+  app.innerHTML = `${backBar()}<h1>Контакты</h1>
+    ${CONTACTS.map(([r,n,t,tf]) => `<div class="card"><div class="meta" style="margin:0 0 4px">${r}</div>
+      <div style="font-size:18px;font-weight:700">${n}</div>
+      <a class="btn" href="tel:${t}">📞 ${tf}</a></div>`).join('')}`;
+  window.scrollTo(0,0);
+}
 function bindZoom(){
   const z = document.getElementById('zoom');
   app.querySelectorAll('[data-z]').forEach(i => i.onclick = () => { z.querySelector('img').src = i.src; z.classList.add('on'); });
   z.onclick = () => z.classList.remove('on');
 }
 function route(){
-  const h = location.hash || '#/';
+  const h = location.hash || '#/'; window.onscroll = null;
   if (h.startsWith('#/p/')) point(h.slice(4));
   else if (h.startsWith('#/r/')) report(h.slice(4));
   else if (h==='#/planograms') planograms();
   else if (h==='#/leaflet') leaflet();
+  else if (h==='#/contacts') contacts();
   else home();
 }
 window.addEventListener('hashchange', route);
