@@ -288,9 +288,17 @@ function point(g){
   bindZoom(); window.scrollTo(0,0); showVisit(p.g);
 }
 let VIS = null;
+function jsonp(params){ return new Promise((ok, bad) => {
+  const cb = 'cb' + Date.now() + Math.floor(Math.random()*1e6), sc = document.createElement('script');
+  const t = setTimeout(() => { cleanup(); bad(new Error('нет ответа')); }, 20000);
+  function cleanup(){ clearTimeout(t); delete window[cb]; sc.remove(); }
+  window[cb] = d => { cleanup(); ok(d); };
+  sc.onerror = () => { cleanup(); bad(new Error('нет связи')); };
+  sc.src = ENDPOINT + '?cb=' + cb + (params ? '&' + params : '') + '&_=' + Date.now();
+  document.head.appendChild(sc); }); }
 async function showVisit(g){
   if (!ENDPOINT) return;
-  try { if (!VIS) { const r = await fetch(ENDPOINT); VIS = (await r.json()).visits || {}; }
+  try { if (!VIS) { VIS = (await jsonp('')).visits || {}; }
     const v = VIS[g], el = document.getElementById('vst');
     if (v && el) el.innerHTML = `<div class="visit">Последний отчёт: ${esc(v.date)} · заданий ${v.tasks} из 6 · SKU на выходе ${v.skuOut} из 22</div>`;
   } catch(_){}
@@ -376,14 +384,21 @@ async function send(p, s){
     skus: SKUS.map((k,i)=>({fam:k.fam, name:k.name, in:s.in[i], out:s.out[i]})),
     photos: [...s.photos.zone.map(b=>({kind:'zone',b64:b})), ...s.photos.cab.map(b=>({kind:'cab',b64:b}))],
     comment: s.comment||'', test: document.getElementById('tst').checked };
+  body.cid = p.g + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
   btn.disabled = true; btn.textContent = 'Отправляю…'; res.innerHTML = '';
-  try { const r = await fetch(ENDPOINT, {method:'POST', body: JSON.stringify(body)}); const j = await r.json();
-    if (!j.ok) throw new Error(j.error||'ошибка');
-    res.innerHTML = `<div class="msg ok">Отчёт принят · ${esc(j.id)}</div>`;
-    try{ localStorage.removeItem('tsm-draft-'+p.g); }catch(_){} delete R[p.g]; VIS = null;
-    btn.textContent = 'Отправлено ✓';
-  } catch(e) { res.innerHTML = `<div class="msg err">Не отправлено: ${esc(e.message)}. Проверь интернет и нажми ещё раз.</div>`;
-    btn.disabled = false; btn.textContent = 'Отправить отчёт'; }
+  try { await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify(body)}); }
+  catch(e) { res.innerHTML = '<div class="msg err">Не отправлено: нет связи. Проверь интернет и нажми ещё раз.</div>';
+    btn.disabled = false; btn.textContent = 'Отправить отчёт'; return; }
+  btn.textContent = 'Жду подтверждения…';
+  for (let k = 0; k < 10; k++) {
+    await new Promise(r => setTimeout(r, k ? 3000 : 2000));
+    try { const j = await jsonp('check=' + encodeURIComponent(body.cid));
+      if (j.found) { res.innerHTML = `<div class="msg ok">Отчёт принят · ${esc(j.id)}</div>`;
+        try{ localStorage.removeItem('tsm-draft-'+p.g); }catch(_){} delete R[p.g]; VIS = null;
+        btn.textContent = 'Отправлено ✓'; return; } } catch(_){}
+  }
+  res.innerHTML = '<div class="msg err">Отчёт ушёл, но подтверждение не пришло за 30 секунд. Повторно не отправляй: через пару минут открой карточку точки — там появится отметка о визите. Если её нет, напиши руководителю.</div>';
+  btn.textContent = 'Отправлено, ждём подтверждения';
 }
 function planograms(){
   nav('pg');
