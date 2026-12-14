@@ -130,28 +130,32 @@ function visitMonthTab(base,detail){
     <p class="cmp">Месяцы визитов независимы от месяцев продаж. Данные проверенных визитов по мере загрузки.</p></div>`;
   let chosen=VISIT_MONTH==='all'?base:((detail.visits||{})[VISIT_MONTH]);
   if(!chosen&&base&&base.d&&base.d.startsWith(VISIT_MONTH)) chosen=base;
-  if(chosen) return selector+visitTab({...base,...chosen});
-  return selector+`<div class="card" style="margin-top:12px"><p>Визитов за ${esc(mfull(VISIT_MONTH))} по этой точке нет.</p>
+  if(chosen) return visitPlanBlock(detail)+selector+visitTab({...base,...chosen});
+  return visitPlanBlock(detail)+selector+`<div class="card" style="margin-top:12px"><p>Визитов за ${esc(mfull(VISIT_MONTH))} по этой точке нет.</p>
     ${base&&base.d?`<p class="cmp">Последний известный визит: ${esc(dfull(base.d))}. Выберите его месяц или «Последний визит — все месяцы».</p>`:''}</div>`;
 }
-function matrixTab(p,skus,detail){
-  const assigned=(p.need||[]).map(i=>skus[i]);
-  if(!assigned.length)return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><div class="card">Этой точке SKU по действующему эталону не назначены.</div>`;
-  const lm=p.lm,months=FILE.months,base=months.length-3,offset=lm==null?-1:lm-base;
-  const qty={};(p.sq||[]).forEach(row=>{qty[skus[row[0]]]=offset>=0?row[offset+1]:null;});
-  const last=detail.last_sku_visit||{},visit=last.sku||{},stocks=detail.stocks||{};
-  const rows=assigned.map(name=>{
-    const a=(CATALOG&&CATALOG.sku&&CATALOG.sku[name])||{},st=stocks[name],v=visit[name],q=qty[name];
-    const sale=q==null?'нет детализации':q>0?`<span class="ok">${f0(q)} пачек</span>`:'<span class="miss">нет продаж</span>';
-    const stock=st?`${f0(st[1])} пачек<br><small>${esc(mlab(st[0]))}</small>`:'нет данных';
-    const status=v?`${v.exit>0?'<span class="ok">есть на выходе</span>':v.exit===0?'<span class="miss">нет на выходе</span>':'не определено'}${v.stock_out!=null?'<br><small>'+f0(v.stock_out)+' пачек</small>':''}`:'нет данных по SKU';
-    return `<tr><td>${esc(name)}<br><small class="cmp">${esc(a.brand||'бренд не указан')} · ${esc(a.segment||'сегмент не указан')} · ${esc(a.format||'формат не указан')}</small></td><td>${sale}</td><td>${stock}</td><td>${status}</td></tr>`;
-  }).join('');
-  return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><p class="cmp">${assigned.length} назначенных SKU. Продажи: ${lm==null?'нет данных':esc(mlab(months[lm]))}. Последний визит: ${esc(dfull(last.date)||'нет поштучных данных')}.</p>
-    <div class="card table-scroll"><table><thead><tr><th>SKU / бренд / сегмент / формат</th><th>Продажи</th><th>Остатки скан-дат</th><th>Последний визит</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="note">Остатки показаны за последнюю доступную CSV-выгрузку сети. «Нет данных» не означает нулевой остаток.</p>
-    <h2>Продажи SKU за последние три месяца</h2><div class="card table-scroll">${matrixBlock(p,skus,assigned.length)}</div>`;
+function visitPlanBlock(detail){
+  const plan=detail.plan;
+  if(!plan)return '<h2>План визитов по точке</h2><div class="card">Точка отсутствует в загруженном плане текущего месяца.</div>';
+  const fact=(detail.visits||{})[plan.month]||{},done=Number(fact.mv||0),effective=Number(fact.me||0);
+  const days=['','пн','вт','ср','чт','пт','сб','вс'];
+  const rows=plan.events.map(e=>`<tr><td>${esc(e.route||'не указан')}</td><td>${e.week||'не указана'}</td><td>${days[e.day]||'не указан'}</td><td>${f0(e.count)}</td></tr>`).join('');
+  return `<h2>План визитов по точке · ${esc(mfull(plan.month))}</h2><div class="card"><p>План визитов: <b>${f0(plan.planned)}</b> · Факт визитов: <b>${f0(done)}</b> · эффективных: ${f0(effective)} · осталось до плана: ${f0(Math.max(0,plan.planned-done))}.</p>
+    <div class="table-scroll"><table><thead><tr><th>Маршрут</th><th>Неделя</th><th>День недели</th><th>Визитов</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Недели и дни указаны по графику подрядчика. Календарные даты не заданы. Источник: ${esc((CATALOG&&CATALOG.visit_plan_source)||'маршрутизация')}.</p></div>`;
 }
+function matrixTab(p,skus,detail){
+  const assigned=(p.need||[]).map(i=>skus[i]),previous=(p.previous_need||[]).map(i=>skus[i]);
+  const was=new Set(previous),now=new Set(assigned),added=assigned.filter(n=>!was.has(n)),removed=previous.filter(n=>!now.has(n)),delta=assigned.length-previous.length;
+  const rows=(names,removedBlock)=>names.map(name=>{const a=(CATALOG&&CATALOG.sku&&CATALOG.sku[name])||{};
+    const status=removedBlock?'Выведен −':was.has(name)?'В матрице':'Новый +';
+    return `<tr><td>${esc(name)}</td><td>${esc(a.brand||'не указан')}</td><td>${esc(a.segment||'не указан')}</td><td>${esc(a.format||'не указан')}</td><td><span class="${removedBlock?'miss':was.has(name)?'tag':'ok'}">${status}</span></td></tr>`;}).join('');
+  const table=(names,old)=>`<div class="card table-scroll"><table><thead><tr><th>SKU</th><th>Бренд</th><th>Сегмент</th><th>Формат</th><th>Статус</th></tr></thead><tbody>${rows(names,old)}</tbody></table></div>`;
+  return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><div class="card"><b>Было ${previous.length} SKU → Стало ${assigned.length} SKU</b> · Δ ${delta>0?'+':''}${delta}<p class="cmp">${esc(dlab(META.matrix_previous_version))} → ${esc(dlab(META.matrix_version))} · добавлено ${added.length} · выведено ${removed.length}.</p></div>
+    <h2>Актуальный состав</h2>${assigned.length?table(assigned,false):'<div class="card">По актуальному эталону SKU этой точке не назначены.</div>'}
+    ${removed.length?'<h2>Выведены из матрицы</h2>'+table(removed,true):'<p class="cmp">Выведенных SKU нет.</p>'}`;
+}
+
 function planogramTab(code){
   if(!POG)return '<div class="card" style="margin-top:12px">Загружаю планограммы…</div>';
   const rule=POG.rules[(POG.points||{})[code]];
@@ -474,6 +478,7 @@ function screenCard(){
     </div>
 
     <p class="note">${META.months[META.months.length-1]<'2026-12'?'Декабрьских скан-дат пока нет. Продажи отображаются по последней доступной выгрузке.':(META.partial_months||[]).includes(META.months[META.months.length-1])?'Последний месяц неполный: продажи добавляются по мере загрузки сетей.':''}</p>
+    <h2>Продажи SKU за последние три месяца</h2><div class="card table-scroll">${matrixBlock(p,skus,need)}</div>
     <h2>Динамика, ${FILE.months.length} мес.</h2>
     <div class="card" id="ch"></div>
 
