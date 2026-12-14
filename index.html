@@ -95,6 +95,7 @@ const shortAddr=(a,reg)=>{
 const dlab=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]+m[4]:(s||'');};
 const dfull=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(s||'');};
 const wday=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?'':['вс','пн','вт','ср','чт','пт','сб'][d.getDay()];};
+const canonicalRegion=r=>String(r||'').trim().replace(/\.+$/,'').trim();
 const netLabel=n=>String(n||'').replace(/^[FRL]_/,'');
 const chan=n=>/^R_|^L_/.test(n||'')?'RL':'F';
 const mlab=m=>{const[y,mo]=m.split('-');return ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][+mo-1]+' '+y.slice(2);};
@@ -119,8 +120,21 @@ async function loadVis(){
   try{const r=await fetch('pos_data/visits/index.json?v='+Date.now(),{cache:'no-store'});
       return r.ok?await r.json():null;}catch(e){return null;}
 }
+function normalizeCatalog(){
+  Object.values(META.files).forEach(v=>{v.reg=canonicalRegion(v.reg);});
+  META.regions=[...new Set(Object.values(META.files).map(v=>v.reg))].sort((a,b)=>a.localeCompare(b));
+  if(COV&&COV.nets){
+    Object.keys(COV.nets).forEach(n=>{
+      const merged={};Object.entries(COV.nets[n]).forEach(([r,count])=>{
+        r=canonicalRegion(r);merged[r]=(merged[r]||0)+count;
+      });COV.nets[n]=merged;
+    });
+  }
+  S.reg=canonicalRegion(S.reg);
+}
 async function boot(){
   [META,COV,VIS]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now()).then(r=>r.json()),loadCov(),loadVis()]);
+  normalizeCatalog();
   // выбор из прошлого раза оставляем, только если он ещё есть в данных
   if(!META.regions.includes(S.reg)){S.reg='';S.net='';}
   if(S.reg&&!netsIn(S.reg).includes(S.net)) S.net='';
@@ -153,6 +167,7 @@ async function refresh(){
     }
     const was=META.built_at;
     [META,COV,VIS]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),loadCov(),loadVis()]);
+    normalizeCatalog();
     if(S.reg&&!META.regions.includes(S.reg)){S.reg='';S.net='';}
     if(S.reg&&!netsIn(S.reg).includes(S.net)) S.net='';
     FILE=null; S.code='';
@@ -171,11 +186,11 @@ async function refresh(){
 const PAIR={'Москва г':'Московская обл','Московская обл':'Москва г',
             'Санкт-Петербург г':'Ленинградская обл','Ленинградская обл':'Санкт-Петербург г'};
 function filesFor(net,reg){
-  const regs=new Set([reg]); if(PAIR[reg]) regs.add(PAIR[reg]);
+  const regs=zone(reg);
   return Object.entries(META.files).filter(([k,v])=>v.net===net&&regs.has(v.reg)).map(([k])=>k);
 }
 function covOf(net){const c=COV&&COV.nets&&COV.nets[net];return c&&Object.keys(c).length?c:null;}
-function zone(reg){const z=new Set([reg]); if(PAIR[reg]) z.add(PAIR[reg]); return z;}
+function zone(reg){reg=canonicalRegion(reg);const z=new Set([reg]); if(PAIR[reg]) z.add(PAIR[reg]); return z;}
 // Порядок выбора с 08.09.2026 (владелец): регион → сеть → адрес.
 // Регионы проекта — те, где у какой-то сети есть точки плана; сети проекта в регионе —
 // те, у кого план есть в этом регионе или в его паре (Москва/МО, Петербург/Ленобласть).
@@ -268,7 +283,7 @@ function regOptions(){
 function regNote(){
   const pr=projectRegions(); if(!pr.size) return '';
   const n=META.regions.filter(r=>pr.has(r)).length;
-  return `<span class="cmp" style="${noteStyle}">${n} ${n===1?'регион':n<5?'региона':'регионов'} проекта${COV.month?', план на '+esc(mfull(COV.month)):''} · всего с продажами ${META.regions.length}</span>`;
+  return `<span class="cmp" style="${noteStyle}">${n} ${n===1?'регион':n<5?'региона':'регионов'} проекта${COV.month?', план на '+esc(mfull(COV.month)):''} · регионов с продажами ${META.regions.length} · точек ${f0(Object.values(META.files).reduce((s,v)=>s+v.pos,0))}</span>`;
 }
 function netOptions(){
   const opt=n=>`<option value="${esc(n)}"${n===S.net?' selected':''}>${esc(netLabel(n))}</option>`;
