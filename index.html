@@ -74,6 +74,7 @@ a.chip{text-decoration:none}
 #refresh:disabled{opacity:.6;cursor:default}
 .vlink{display:flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);margin:6px 0 2px;
   border-radius:11px;border:1px solid var(--s1);color:var(--s1);font-weight:600;font-size:14px;text-decoration:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:12px;padding:7px 2px;min-width:0}.table-scroll{overflow-x:auto}.table-scroll small{font-size:10px}.pog-preview{width:100%;height:auto;margin-top:10px;border:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ const f0=v=>v==null?'—':nf.format(Math.round(v));
 // на малых величинах (доля 0,6 %) округление до целых давало ось «1 / 1 / 0»
 const fauto=(v,max)=>v==null?'—':nf.format(max<10?Math.round(v*10)/10:Math.round(v));
 const pc=v=>v==null?'—':nf.format(Math.round(v*10)/10)+' %';
-const esc=s=>String(s??'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const shortAddr=(a,reg)=>{
   let t=String(a||'').replace(/^\s*\d{6}\s*,?\s*/,'');          // почтовый индекс
   if(reg) t=t.replace(new RegExp('^'+reg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*,?\\s*','i'),'');
@@ -111,6 +112,62 @@ const save=()=>{try{localStorage.setItem('pos-state',JSON.stringify({net:S.net,r
 
 // coverage.json — покрытие проекта мерчандайзинга (сети и регионы плана месяца),
 // его пишет pos_build.py из экспорта Merchandising. Нет файла — списки полные.
+// Additional card tabs. Data stay in small shared catalogs and per-region details.
+let CATALOG=null, POG=null, VISIT_MONTH='', POG_CHOICE={};
+async function loadCatalog(){
+  try{const r=await fetch('pos_data/catalog.json?v='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null;}catch(e){return null;}
+}
+async function ensurePog(){
+  if(POG) return;
+  try{const r=await fetch('pos_data/planograms/manifest.json?v='+encodeURIComponent(META.built_at),{cache:'no-store'});POG=r.ok?await r.json():{items:{},points:{},rules:{}};}catch(e){POG={items:{},points:{},rules:{}};}
+}
+function visitMonthTab(base,detail){
+  const months=(CATALOG&&CATALOG.visit_months)||((VIS&&VIS.months)||[]);
+  if(!VISIT_MONTH&&VISIT_MONTH!=='all') VISIT_MONTH=(CATALOG&&CATALOG.default_visit_month)||months[months.length-1]||'all';
+  const selector=`<div class="card" style="margin-top:12px"><label>Месяц визитов<select id="visitMonth">
+    ${[...months].reverse().map(m=>`<option value="${esc(m)}"${m===VISIT_MONTH?' selected':''}>${esc(mfull(m))}</option>`).join('')}
+    <option value="all"${VISIT_MONTH==='all'?' selected':''}>Последний визит — все месяцы</option></select></label>
+    <p class="cmp">Месяцы визитов независимы от месяцев продаж. Данные проверенных визитов по мере загрузки.</p></div>`;
+  let chosen=VISIT_MONTH==='all'?base:((detail.visits||{})[VISIT_MONTH]);
+  if(!chosen&&base&&base.d&&base.d.startsWith(VISIT_MONTH)) chosen=base;
+  if(chosen) return selector+visitTab({...base,...chosen});
+  return selector+`<div class="card" style="margin-top:12px"><p>Визитов за ${esc(mfull(VISIT_MONTH))} по этой точке нет.</p>
+    ${base&&base.d?`<p class="cmp">Последний известный визит: ${esc(dfull(base.d))}. Выберите его месяц или «Последний визит — все месяцы».</p>`:''}</div>`;
+}
+function matrixTab(p,skus,detail){
+  const assigned=(p.need||[]).map(i=>skus[i]);
+  if(!assigned.length)return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><div class="card">Этой точке SKU по действующему эталону не назначены.</div>`;
+  const lm=p.lm,months=FILE.months,base=months.length-3,offset=lm==null?-1:lm-base;
+  const qty={};(p.sq||[]).forEach(row=>{qty[skus[row[0]]]=offset>=0?row[offset+1]:null;});
+  const last=detail.last_sku_visit||{},visit=last.sku||{},stocks=detail.stocks||{};
+  const rows=assigned.map(name=>{
+    const a=(CATALOG&&CATALOG.sku&&CATALOG.sku[name])||{},st=stocks[name],v=visit[name],q=qty[name];
+    const sale=q==null?'нет детализации':q>0?`<span class="ok">${f0(q)} пачек</span>`:'<span class="miss">нет продаж</span>';
+    const stock=st?`${f0(st[1])} пачек<br><small>${esc(mlab(st[0]))}</small>`:'нет данных';
+    const status=v?`${v.exit>0?'<span class="ok">есть на выходе</span>':v.exit===0?'<span class="miss">нет на выходе</span>':'не определено'}${v.stock_out!=null?'<br><small>'+f0(v.stock_out)+' пачек</small>':''}`:'нет данных по SKU';
+    return `<tr><td>${esc(name)}<br><small class="cmp">${esc(a.brand||'бренд не указан')} · ${esc(a.segment||'сегмент не указан')} · ${esc(a.format||'формат не указан')}</small></td><td>${sale}</td><td>${stock}</td><td>${status}</td></tr>`;
+  }).join('');
+  return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><p class="cmp">${assigned.length} назначенных SKU. Продажи: ${lm==null?'нет данных':esc(mlab(months[lm]))}. Последний визит: ${esc(dfull(last.date)||'нет поштучных данных')}.</p>
+    <div class="card table-scroll"><table><thead><tr><th>SKU / бренд / сегмент / формат</th><th>Продажи</th><th>Остатки скан-дат</th><th>Последний визит</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Остатки показаны за последнюю доступную CSV-выгрузку сети. «Нет данных» не означает нулевой остаток.</p>
+    <h2>Продажи SKU за последние три месяца</h2><div class="card table-scroll">${matrixBlock(p,skus,assigned.length)}</div>`;
+}
+function planogramTab(code){
+  if(!POG)return '<div class="card" style="margin-top:12px">Загружаю планограммы…</div>';
+  const rule=POG.rules[(POG.points||{})[code]];
+  if(!rule||!rule.variants.length)return '<div class="card" style="margin-top:12px">Планограмма для сети/формата не загружена.</div>';
+  const ids=rule.variants.filter(id=>POG.items[id]);
+  let selected=POG_CHOICE[code];
+  if(!ids.includes(selected))selected=rule.recommended.length===1?rule.recommended[0]:ids.length===1?ids[0]:'';
+  const item=POG.items[selected];
+  const select=`<label>Схема / оборудование<select id="pogVariant"><option value="">— выберите вариант оборудования —</option>${ids.map(id=>`<option value="${id}"${id===selected?' selected':''}>${esc(POG.items[id].label)}</option>`).join('')}</select></label>`;
+  const note=`<p class="cmp">${esc(rule.match)}${rule.equipment?' · оборудование в матрице: '+esc(rule.equipment):''}${rule.format?' · формат: '+esc(rule.format):''}.</p>`;
+  if(!item)return `<h2>Планограмма</h2><div class="card">${select}${note}<p>У точки несколько возможных схем. Выберите фактическое оборудование; вариант не назначается автоматически.</p></div>`;
+  const src='pos_data/planograms/'+encodeURIComponent(item.file),preview=item.preview?'pos_data/planograms/'+encodeURIComponent(item.preview):'';
+  const view=preview?`<a href="${src}" target="_blank" rel="noopener"><img class="pog-preview" src="${preview}" alt="${esc(item.label)}" loading="lazy"></a>`:`<object data="${src}" type="application/pdf" width="100%" height="520"><a href="${src}" target="_blank" rel="noopener">Открыть PDF планограммы</a></object>`;
+  return `<h2>Планограмма</h2><div class="card">${select}${note}<p class="cmp">${esc(item.status||'')}.</p>${view}<a class="vlink" href="${src}" target="_blank" rel="noopener">Открыть схему в полном размере</a><p class="note">Источник: ${esc(item.source)}. Схема не заменяет проверку оборудования в торговой точке.</p></div>`;
+}
+
 async function loadCov(){
   try{const r=await fetch('pos_data/coverage.json?v='+Date.now(),{cache:'no-store'});
       return r.ok?await r.json():null;}catch(e){return null;}
@@ -133,7 +190,7 @@ function normalizeCatalog(){
   S.reg=canonicalRegion(S.reg);
 }
 async function boot(){
-  [META,COV,VIS]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now()).then(r=>r.json()),loadCov(),loadVis()]);
+  [META,COV,VIS,CATALOG]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now()).then(r=>r.json()),loadCov(),loadVis(),loadCatalog()]);
   normalizeCatalog();
   // выбор из прошлого раза оставляем, только если он ещё есть в данных
   if(!META.regions.includes(S.reg)){S.reg='';S.net='';}
@@ -166,7 +223,7 @@ async function refresh(){
       location.reload(); return;
     }
     const was=META.built_at;
-    [META,COV,VIS]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),loadCov(),loadVis()]);
+    [META,COV,VIS,CATALOG]=await Promise.all([fetch('pos_data/meta.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),loadCov(),loadVis(),loadCatalog()]);
     normalizeCatalog();
     if(S.reg&&!META.regions.includes(S.reg)){S.reg='';S.net='';}
     if(S.reg&&!netsIn(S.reg).includes(S.net)) S.net='';
@@ -213,6 +270,7 @@ async function loadFile(){
   const keys=filesFor(S.net,S.reg);
   if(!keys.length){FILE=null;return;}
   const parts=await Promise.all(keys.map(k=>fetch('pos_data/net/'+k+'.json?v='+encodeURIComponent(META.built_at)).then(r=>r.json())));
+  const dparts=await Promise.all(keys.map(k=>fetch('pos_data/details/'+k+'.json?v='+encodeURIComponent(META.built_at)).then(r=>r.ok?r.json():{pos:{}}).catch(()=>({pos:{}}))));
   const vkeys=VIS&&VIS.files?keys.filter(k=>VIS.files[k]):[];
   const vparts=await Promise.all(vkeys.map(k=>fetch('pos_data/visits/'+k+'.json?v='+encodeURIComponent(VIS.built_at))
     .then(r=>r.ok?r.json():{pos:{}}).catch(()=>({pos:{}}))));
@@ -227,6 +285,7 @@ async function loadFile(){
   FILE.skusOf=p=>p._skus||FILE.skus;
   FILE.vis={}; vparts.forEach(p=>Object.assign(FILE.vis,p.pos||{}));
   FILE.hasVis=vkeys.length>0;
+  FILE.details={};dparts.forEach(p=>Object.assign(FILE.details,p.pos||{}));
 }
 
 /* ---------- экраны ---------- */
@@ -392,9 +451,11 @@ function screenCard(){
     ${classBlock(p, L)}
     <div class="tabs">
       <button data-tab="sales" class="${TAB==='sales'?'on':''}">Продажи</button>
-      <button data-tab="visit" class="${TAB==='visit'?'on':''}">Визит${vrec&&vrec.d?' · '+dfull(vrec.d).slice(0,5):''}</button>
+      <button data-tab="visit" class="${TAB==='visit'?'on':''}">Визиты</button>
+      <button data-tab="matrix" class="${TAB==='matrix'?'on':''}">Матрица</button>
+      <button data-tab="planogram" class="${TAB==='planogram'?'on':''}">Планограмма</button>
     </div>
-    ${TAB==='visit'?visitTab(vrec):`
+    ${TAB==='visit'?visitMonthTab(vrec,(FILE.details||{})[c]||{}):TAB==='matrix'?matrixTab(p,skus,(FILE.details||{})[c]||{}):TAB==='planogram'?planogramTab(c):`
     <h2>${mlast?mlab(mlast):'последний месяц'}</h2>
     <div class="grid">
       <div class="tile"><div class="lab">Категория</div>
@@ -412,16 +473,18 @@ function screenCard(){
         <div class="cmp">${need?(v&&v.ns>=need?'<span class="up">вся матрица продаётся</span>':`<span class="miss">нет ${Math.max(0,need-(v?v.ns:0))} позиций</span>`):'матрицы по точке нет'}</div></div>
     </div>
 
+    <p class="note">${META.months[META.months.length-1]<'2026-12'?'Декабрьских скан-дат пока нет. Продажи отображаются по последней доступной выгрузке.':(META.partial_months||[]).includes(META.months[META.months.length-1])?'Последний месяц неполный: продажи добавляются по мере загрузки сетей.':''}</p>
     <h2>Динамика, ${FILE.months.length} мес.</h2>
     <div class="card" id="ch"></div>
 
-    <h2>Матрица${FILE.mver?' · с '+esc(FILE.mver.replace(/^(\d{4})\.(\d{2})$/,'$2.$1')):' · '+esc(META.matrix_version)}</h2>
-    <div class="card">${matrixBlock(p,skus,need)}</div>
+
 
     <p class="note">Данные отдела аналитики KT&G, обновлено ${dlab(META.built_at)}.
       Продажи месячные: свежий месяц появляется после выгрузки сети.</p>`}`;
   $('#back').onclick=()=>{S.code='';render();window.scrollTo(0,S.scroll||0);};
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;screenCard();});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{TAB=b.dataset.tab;screenCard();if(TAB==='planogram'){await ensurePog();screenCard();}});
+  const month=$('#visitMonth');if(month)month.onchange=e=>{VISIT_MONTH=e.target.value;screenCard();};
+  const variant=$('#pogVariant');if(variant)variant.onchange=e=>{POG_CHOICE[c]=e.target.value;screenCard();};
   if(TAB==='sales') $('#ch').innerHTML=chart2(ser);
 }
 
