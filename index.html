@@ -170,15 +170,20 @@ function matrixTab(p,skus,detail){
     ${earlier.length?'<h2>Выведены ранее</h2>'+table(earlier):''}`;
 }
 
+const x5Macro={};
 function planogramTab(code){
   if(!POG)return '<div class="card" style="margin-top:12px">Загружаю планограммы…</div>';
   const rule=POG.rules[(POG.points||{})[code]];
   if(!rule||!rule.variants.length)return '<div class="card" style="margin-top:12px">Планограмма для сети/формата не загружена.</div>';
-  const ids=rule.variants.filter(id=>POG.items[id]);
+  const all=rule.variants.filter(id=>POG.items[id]);
+  const macros=[...new Set(all.map(id=>POG.items[id].macro).filter(Boolean))];
+  const macro=x5Macro[code]||POG.items[POG_CHOICE[code]]?.macro||'';
+  const ids=macros.length?all.filter(id=>POG.items[id].macro===macro):all;
+  const picker=macros.length?`<label>Макрорегион<select id="pogMacro"><option value="">— выберите макрорегион —</option>${macros.map(m=>`<option value="${esc(m)}"${m===macro?' selected':''}>${esc(m)}</option>`).join('')}</select></label>`:'';
   let selected=POG_CHOICE[code];
   if(!ids.includes(selected))selected=rule.recommended.length===1?rule.recommended[0]:ids.length===1?ids[0]:'';
   const item=POG.items[selected];
-  const select=`<label>Схема / оборудование<select id="pogVariant"><option value="">— выберите вариант оборудования —</option>${ids.map(id=>`<option value="${id}"${id===selected?' selected':''}>${esc(POG.items[id].label)}</option>`).join('')}</select></label>`;
+  const select=picker+`<label>Схема / оборудование<select id="pogVariant"><option value="">— выберите вариант оборудования —</option>${ids.map(id=>`<option value="${id}"${id===selected?' selected':''}>${esc(POG.items[id].label)}</option>`).join('')}</select></label>`;
   const note=`<p class="cmp">${esc(rule.match)}${rule.equipment?' · оборудование в матрице: '+esc(rule.equipment):''}${rule.format?' · формат: '+esc(rule.format):''}.</p>`;
   if(!item)return `<h2>Планограмма</h2><div class="card">${select}${note}<p>У точки несколько возможных схем. Выберите фактическое оборудование; вариант не назначается автоматически.</p></div>`;
   const src='pos_data/planograms/'+encodeURIComponent(item.file),preview=item.preview?'pos_data/planograms/'+encodeURIComponent(item.preview):'';
@@ -503,6 +508,7 @@ function screenCard(){
   $('#back').onclick=()=>{S.code='';render();window.scrollTo(0,S.scroll||0);};
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{TAB=b.dataset.tab;screenCard();if(TAB==='planogram'){await ensurePog();screenCard();}});
   const month=$('#visitMonth');if(month)month.onchange=e=>{VISIT_MONTH=e.target.value;screenCard();};
+  const macroSelect=$('#pogMacro');if(macroSelect)macroSelect.onchange=e=>{x5Macro[c]=e.target.value;delete POG_CHOICE[c];screenCard();};
   const variant=$('#pogVariant');if(variant)variant.onchange=e=>{POG_CHOICE[c]=e.target.value;screenCard();};
   if(TAB==='sales') $('#ch').innerHTML=chart2(ser);
 }
