@@ -147,13 +147,27 @@ function visitPlanBlock(detail){
 function matrixTab(p,skus,detail){
   const assigned=(p.need||[]).map(i=>skus[i]),previous=(p.previous_need||[]).map(i=>skus[i]);
   const was=new Set(previous),now=new Set(assigned),added=assigned.filter(n=>!was.has(n)),removed=previous.filter(n=>!now.has(n)),delta=assigned.length-previous.length;
-  const rows=(names,removedBlock)=>names.map(name=>{const a=(CATALOG&&CATALOG.sku&&CATALOG.sku[name])||{};
-    const status=removedBlock?'Выведен −':was.has(name)?'В матрице':'Новый +';
-    return `<tr><td>${esc(name)}</td><td>${esc(a.brand||'не указан')}</td><td>${esc(a.segment||'не указан')}</td><td>${esc(a.format||'не указан')}</td><td><span class="${removedBlock?'miss':was.has(name)?'tag':'ok'}">${status}</span></td></tr>`;}).join('');
-  const table=(names,old)=>`<div class="card table-scroll"><table><thead><tr><th>SKU</th><th>Бренд</th><th>Сегмент</th><th>Формат</th><th>Статус</th></tr></thead><tbody>${rows(names,old)}</tbody></table></div>`;
+  const {months,sources}=META.matrix_window;
+  const sets=sources.map(k=>{
+    const ids=typeof k==='number'?p.mx_hist?.[k]:p[k];
+    return ids?new Set(ids.map(i=>skus[i])):null;
+  });
+  const earlier=[...new Set(sets.flatMap(s=>s?[...s]:[]))].filter(n=>!now.has(n)&&!was.has(n)).sort();
+  const labels='Янв Фев Мар Апр Май Июн Июл Авг Сен Окт Ноя Дек'.split(' ');
+  const heads=months.map(m=>`<th scope="col" title="${m}" style="text-align:center">${labels[+m.slice(5)-1]}</th>`).join('');
+  function marker(name,s,i){
+    const before=sets[i-1]?.has(name);
+    const [sign,title,cls]=!s?['?','Нет данных','']:s.has(name)?
+      (before===false?['+','Добавлен','ok']:['✓','В матрице','ok']):
+      (before?['−','Выведен','miss']:['·','Вне матрицы','']);
+    return `<td class="${cls}" style="text-align:center" title="${title}" aria-label="${title}">${sign}</td>`;
+  }
+  const table=names=>`<div class="card table-scroll"><table><thead><tr><th>SKU</th><th>Сегмент</th>${heads}</tr></thead><tbody>${names.map(n=>`<tr><td>${esc(n)}</td><td>${esc(CATALOG?.sku?.[n]?.segment||'—')}</td>${sets.map((s,i)=>marker(n,s,i)).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<h2>Матрица · ${esc(dlab(META.matrix_version))}</h2><div class="card"><b>Было ${previous.length} SKU → Стало ${assigned.length} SKU</b> · Δ ${delta>0?'+':''}${delta}<p class="cmp">${esc(dlab(META.matrix_previous_version))} → ${esc(dlab(META.matrix_version))} · добавлено ${added.length} · выведено ${removed.length}.</p></div>
-    <h2>Актуальный состав</h2>${assigned.length?table(assigned,false):'<div class="card">По актуальному эталону SKU этой точке не назначены.</div>'}
-    ${removed.length?'<h2>Выведены из матрицы</h2>'+table(removed,true):'<p class="cmp">Выведенных SKU нет.</p>'}`;
+    <p class="note">✓ в матрице &nbsp; + добавлен &nbsp; − выведен &nbsp; · вне матрицы${sets.includes(null)?' &nbsp; ? нет данных':''}</p>
+    <h2>Актуальный состав</h2>${assigned.length?table(assigned):'<div class="card">По актуальному эталону SKU этой точке не назначены.</div>'}
+    ${removed.length?'<h2>Выведены из матрицы</h2>'+table(removed):''}
+    ${earlier.length?'<h2>Выведены ранее</h2>'+table(earlier):''}`;
 }
 
 function planogramTab(code){
@@ -478,9 +492,9 @@ function screenCard(){
     </div>
 
     <p class="note">${META.months[META.months.length-1]<'2026-12'?'Декабрьских скан-дат пока нет. Продажи отображаются по последней доступной выгрузке.':(META.partial_months||[]).includes(META.months[META.months.length-1])?'Последний месяц неполный: продажи добавляются по мере загрузки сетей.':''}</p>
-    <h2>Продажи SKU за последние три месяца</h2><div class="card table-scroll">${matrixBlock(p,skus,need)}</div>
     <h2>Динамика, ${FILE.months.length} мес.</h2>
     <div class="card" id="ch"></div>
+    <h2>Продажи SKU за последние три месяца</h2><div class="card table-scroll">${matrixBlock(p,skus,need)}</div>
 
 
 
