@@ -174,14 +174,15 @@ const x5Macro={};
 function planogramTab(code){
   if(!POG)return '<div class="card" style="margin-top:12px">Загружаю планограммы…</div>';
   const rule=POG.rules[(POG.points||{})[code]];
+  if(rule&&!rule.variants.length&&rule.match)return '<h2>Планограмма</h2><div class="card">'+esc(rule.match)+'</div>';
   if(!rule||!rule.variants.length)return '<div class="card" style="margin-top:12px">Планограмма для сети/формата не загружена.</div>';
   const all=rule.variants.filter(id=>POG.items[id]);
   const macros=[...new Set(all.map(id=>POG.items[id].macro).filter(Boolean))];
-  const macro=x5Macro[code]||POG.items[POG_CHOICE[code]]?.macro||'';
+  const macro=x5Macro[code]||POG.items[POG_CHOICE[code]]?.macro||(macros.length===1?macros[0]:'');
   const ids=macros.length?all.filter(id=>POG.items[id].macro===macro):all;
   const picker=macros.length?`<label>Макрорегион<select id="pogMacro"><option value="">— выберите макрорегион —</option>${macros.map(m=>`<option value="${esc(m)}"${m===macro?' selected':''}>${esc(m)}</option>`).join('')}</select></label>`:'';
   let selected=POG_CHOICE[code];
-  if(!ids.includes(selected))selected=rule.recommended.length===1?rule.recommended[0]:ids.length===1?ids[0]:'';
+  if(!ids.includes(selected))selected=rule.recommended.length===1?rule.recommended[0]:ids.length===1&&!rule.requires_choice?ids[0]:'';
   const item=POG.items[selected];
   const shortcuts=(rule.physical||[]).map(q=>`<button type="button" data-pog-grid="${q.id}" class="vlink">${esc(q.title)} · ${esc(POG.items[q.id].macro)}${q.reference?' · базовая сетка для сверки':''}</button>`).join(' ');
   const select=(macros.length?'<p class="cmp">Планограммы X5 · 15.12.2026</p>':'')+(shortcuts?`<div class="cmp">${shortcuts}</div>`:'')+picker+`<label>Схема / оборудование<select id="pogVariant"><option value="">— выберите вариант оборудования —</option>${ids.map(id=>`<option value="${id}"${id===selected?' selected':''}>${esc(POG.items[id].label)}</option>`).join('')}</select></label>`;
