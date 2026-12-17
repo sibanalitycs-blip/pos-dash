@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KT&amp;G · Обучение для сети Магнит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#F25B21;--o2:#FDE7DE;--t:#333;--mut:#7A7A7A;--bg:#F6F6F6;--card:#fff;--line:#E6E6E6;--ok:#1E8E5A;--bad:#C0392B;--m:#D7262E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--o)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hw{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:700;color:var(--o);font-size:18px;text-decoration:none;white-space:nowrap}
+.logo small{color:var(--t);font-weight:600;font-size:14px;margin-left:8px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--t);padding:7px 10px;border-radius:8px;white-space:nowrap}
+nav a.on{background:var(--o2);color:var(--o)}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 6px;color:var(--o)}
+h2{font-size:17px;margin:0 0 10px;color:var(--o)}
+h3{font-size:15px;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.mod{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:16px;text-decoration:none;color:var(--t);border:1.5px solid var(--o);position:relative}
+.mod .n{width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.mod b{color:var(--o);font-size:16px;margin-bottom:4px}
+.mod span{font-size:12.5px;color:var(--mut);flex:1}
+.mod .st{margin-top:10px;font-size:12px;font-weight:700}
+.mod.done{border-color:var(--ok)}.mod.done .n{background:var(--ok)}.mod.done .st{color:var(--ok)}
+.prog{height:10px;border-radius:6px;background:#EEE;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--o2);color:var(--o);white-space:nowrap}
+.badge.g{background:#EEE;color:#666}.badge.ok{background:#E8F5EE;color:#1E6B45}
+.steps{margin:0;padding:0;list-style:none;counter-reset:t}
+.steps li{counter-increment:t;position:relative;padding:9px 0 9px 40px;border-top:1px solid var(--line);font-size:14px}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(t);position:absolute;left:0;top:8px;width:27px;height:27px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps li b{display:block}
+.steps li span{color:var(--mut);font-size:13px}
+.fams{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.fams div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.fams b{display:block;color:var(--o);font-size:15px}.fams span{font-size:11.5px;color:var(--mut)}
+.skus{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sku{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.sku img{width:100%;height:150px;object-fit:contain;display:block;margin-bottom:8px}
+.sku .nm{font-weight:700;font-size:14px}
+.sku .mg{font-size:11.5px;color:var(--mut);margin:2px 0 8px}
+.sku dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:3px 8px;margin:0;font-size:12.5px}
+.sku dt{color:var(--mut)}.sku dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.sku .top{align-self:flex-start;margin-bottom:6px}
+.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+select,input[type=text],textarea{font:inherit;font-size:15px;padding:11px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-width:0;width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--o)}
+.eqs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;color:var(--t)}
+.chip.on{background:var(--o);border-color:var(--o);color:#fff}
+.gridwrap{overflow-x:auto;padding-bottom:6px}
+table.g{border-collapse:separate;border-spacing:3px;margin:0 auto}
+table.g td,table.g th{width:30px;height:30px;min-width:30px;border-radius:5px;font-size:10px;text-align:center;padding:0}
+table.g th{color:var(--mut);font-weight:600;background:none}
+table.g td{background:#E4E4E4}
+table.g td.k{background:var(--o);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 2px #C14513}
+table.g td.k.t{background:repeating-linear-gradient(45deg,var(--o),var(--o) 5px,#F7884F 5px,#F7884F 10px)}
+table.g.pr td{cursor:pointer}
+table.g.pr td.hit{background:var(--ok);color:#fff}
+table.g.pr td.miss{background:var(--bad);color:#fff}
+table.g.pr td.need{background:#E4E4E4;box-shadow:inset 0 0 0 2px var(--o)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:8px 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.pl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.pl th{font-size:11.5px;color:var(--mut);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.pl td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:middle}
+table.pl img{width:44px;height:34px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.do,.dont{border-radius:12px;padding:12px 14px;font-size:13.5px}
+.do{background:#E8F5EE}.dont{background:#FDECEA}
+.do h3{color:#1E6B45}.dont h3{color:#9B2C1F}
+.do ul,.dont ul{margin:0;padding-left:18px}.do li,.dont li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shot{background:var(--bg);border-radius:10px;padding:8px;text-align:center;font-size:12px}
+.shot svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.shot b{display:block;font-size:12.5px}
+.shot.ok b{color:var(--ok)}.shot.no b{color:var(--bad)}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;font-size:14px;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--t)}
+.opts button.sel{border-color:var(--o);background:var(--o2)}
+.opts button.right{border-color:var(--ok);background:#E8F5EE}
+.opts button.wrong{border-color:var(--bad);background:#FDECEA}
+.ex{font-size:12.5px;color:var(--mut);margin-top:6px;display:none}
+.ex.on{display:block}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:15px;background:var(--o);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:var(--o);border:1.5px solid var(--o)}
+.btn:disabled{opacity:.5;cursor:default}
+.res{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:600}
+.res.ok{background:#E8F5EE;color:#1E6B45}.res.no{background:#FDECEA;color:#9B2C1F}
+.warn{background:#FFF7E0;border:1px solid #F2D28B;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.rf label{display:block;font-weight:600;font-size:13.5px;margin:14px 0 6px}
+.yn{display:flex;gap:8px}.yn button{flex:1;font:inherit;font-weight:700;font-size:15px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#333;cursor:pointer}
+.yn button.on1{background:var(--ok);border-color:var(--ok);color:#fff}.yn button.on0{background:var(--bad);border-color:var(--bad);color:#fff}
+.skr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.skr:first-child{border-top:0}.skr img{width:48px;height:38px;object-fit:contain}.skr .grow{flex:1;font-size:13.5px;font-weight:600}.skr .grow small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.skr .yn{width:120px;flex:none}.skr .yn button{padding:7px 0;font-size:13px}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pick{display:inline-block;font-weight:700;color:var(--o);border:1.5px dashed var(--o);border-radius:10px;padding:10px 14px;cursor:pointer}
+.sum{background:var(--bg);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;margin-top:10px}
+.cert{border:2px solid var(--o);border-radius:16px;padding:20px;text-align:center;background:#fff}
+.cert b{font-size:20px;color:var(--o);display:block;margin:6px 0}
+.foot{font-size:11.5px;color:var(--mut);margin:18px 2px 30px}
+.back{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toc a{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;color:var(--t)}
+table.eqt{width:100%;border-collapse:collapse;font-size:13px}
+table.eqt td,table.eqt th{padding:7px 6px;border-top:1px solid var(--line);text-align:left}
+table.eqt th{font-size:11.5px;color:var(--mut);font-weight:600;border-top:0}
+@media(max-width:720px){
+ .hw{flex-wrap:wrap;padding:10px 12px;gap:6px}nav{width:100%;margin-left:0;gap:2px}nav a{flex:1;text-align:center;padding:7px 2px;font-size:12px}
+ .mods{grid-template-columns:1fr}.fams{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.flt{grid-template-columns:1fr}
+ .logo small{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="hw"><a class="logo" href="#/">KT&amp;G<small>Обучение · Магнит</small></a>
+<nav><a href="#/" data-n="home">Курс</a><a href="#/m1" data-n="m1">1. Продукция</a><a href="#/m2" data-n="m2">2. Выкладка</a><a href="#/m3" data-n="m3">3. Фотоотчёт</a><a href="#/test" data-n="test">Тест</a></nav></div></header>
+<main id="app"></main>
+<script>
+const D={"sku":[{"sku":"ESSE Exchange","rank":1,"brand":"ESSE","fmt":"суперслим, 100 мм","seg":"высокий","flav":"ароматизированный","code":"1000173478","mname":"ЭССЕ Эксченж","img":"esse_exchange","rcN":25},{"sku":"ESSE Super Slim Blue","rank":2,"brand":"ESSE","fmt":"суперслим, 100 мм","seg":"высокий","flav":"классический","code":"1000095618","mname":"Эссе Блу","img":"esse_super_slim_blue","rcN":14},{"sku":"Blooming Super Slim Blue","rank":3,"brand":"Blooming","fmt":"суперслим, 100 мм","seg":"доступный","flav":"классический","code":"1000461272","mname":"Блуминг","img":"blooming_super_slim_blue","rcN":26},{"sku":"ESSE Super Slim Menthol","rank":4,"brand":"ESSE","fmt":"суперслим, 100 мм","seg":"высокий","flav":"ароматизированный","code":"1000274444","mname":"Эссе Ментол","img":"esse_super_slim_menthol","rcN":4},{"sku":"ESSE Exchange М","rank":5,"brand":"ESSE","fmt":"суперслим, 100 мм","seg":"высокий","flav":"ароматизированный","code":"1000461273","mname":"ЭССЕ Эксченж Манго","img":"esse_exchange_m","rcN":9},{"sku":"ESSE Super Slim One","rank":6,"brand":"ESSE","fmt":"суперслим, 100 мм","seg":"высокий","flav":"классический","code":"1000095617","mname":"Эссе Один","img":"esse_super_slim_one","rcN":3},{"sku":"Bohem Cavana Demi","rank":7,"brand":"Bohem","fmt":"слим / деми, 84 мм","seg":"ниже среднего","flav":"ароматизированный","code":"8000110845","mname":"Богем Кавана Деми","img":"bohem_cavana_demi","rcN":10},{"sku":"Garage Classic","rank":8,"brand":"Garage","fmt":"обычная, 84 мм","seg":"доступный","flav":"классический","code":"8000061428","mname":"Гараж Классик","img":"garage_classic","rcN":13},{"sku":"Simple Basic Blue","rank":9,"brand":"Simple","fmt":"слим / деми, 84 мм","seg":"ниже среднего","flav":"классический","code":"8000164794","mname":"Симпл Бэйсик Блю","img":"simple_basic_blue","rcN":7}],"rc":{"Астрахань Тинаки":{"ТШ Новая ГК 56 ММ":[[5,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"Bohem Cavana Demi",0],[4,12,"Blooming Super Slim Blue",0]]},"Великий Новгород":{"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Exchange",1],[7,7,"Simple Basic Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,13,"ESSE Exchange",0],[5,14,"Simple Basic Blue",0]]},"Воронеж":{"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Exchange",1],[5,8,"Blooming Super Slim Blue",1],[5,8,"Simple Basic Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Exchange",0],[4,12,"Blooming Super Slim Blue",0],[4,13,"Simple Basic Blue",0]]},"Дзержинск":{"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Exchange",1],[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Дмитров":{"Жираф 80 ММ,ГМ":[[1,14,"ESSE Super Slim Blue",0],[2,13,"ESSE Exchange",0]],"Жираф БАТ 105 ММ":[[3,3,"ESSE Super Slim Blue",1],[3,3,"ESSE Exchange",1]],"ТШ 120_модернизация ММ":[[10,7,"ESSE Super Slim Blue",0],[10,9,"ESSE Exchange",0]],"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Menthol",1],[5,8,"ESSE Super Slim One",1],[5,8,"ESSE Exchange М",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Super Slim Menthol",0],[4,14,"ESSE Super Slim One",0],[5,12,"ESSE Exchange М",0]]},"Ерзовка":{"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Exchange",1],[6,8,"Simple Basic Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"ESSE Exchange",0],[5,13,"Simple Basic Blue",0]]},"Зеленодольск":{"ТШ Новая ГК 56 ММ":[[6,8,"Bohem Cavana Demi",1],[6,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Bohem Cavana Demi",0],[5,13,"Blooming Super Slim Blue",0]]},"Иваново":{"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Exchange",1]],"ТШ ТБ 144 ММ,ГМ":[[4,13,"ESSE Exchange",0]]},"Ижевск":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"Blooming Super Slim Blue",0],[5,12,"Garage Classic",0]]},"Кемерово":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"Blooming Super Slim Blue",0],[5,12,"Garage Classic",0]]},"Киров":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[7,7,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Коломна":{"Жираф 80 ММ,ГМ":[[1,14,"ESSE Super Slim Blue",0],[2,13,"ESSE Exchange",0]],"Жираф БАТ 105 ММ":[[3,3,"ESSE Super Slim Blue",1],[3,3,"ESSE Exchange",1]],"ТШ 120_модернизация ММ":[[10,7,"ESSE Super Slim Blue",0],[10,9,"ESSE Exchange",0]],"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Menthol",1],[5,8,"ESSE Super Slim One",1],[5,8,"ESSE Exchange М",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Super Slim Menthol",0],[4,14,"ESSE Super Slim One",0],[5,12,"ESSE Exchange М",0]]},"Колпино":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,7,"ESSE Exchange",1],[5,8,"ESSE Super Slim Menthol",1],[5,8,"Bohem Cavana Demi",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Super Slim Menthol",0],[4,14,"Bohem Cavana Demi",0]]},"Краснодар Индустриальный":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,7,"ESSE Exchange",1],[5,8,"ESSE Exchange М",1],[5,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Exchange М",0],[4,14,"Blooming Super Slim Blue",0]]},"Кропоткин":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Super Slim Blue",1],[6,8,"ESSE Exchange",1],[6,8,"ESSE Exchange М",1],[7,7,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Super Slim Blue",0],[5,12,"ESSE Exchange",0],[5,13,"ESSE Exchange М",0],[5,14,"Blooming Super Slim Blue",0]]},"Лермонтов":{"Жираф 80 ММ,ГМ":[[1,13,"ESSE Exchange",0]],"Жираф БАТ 105 ММ":[[3,2,"ESSE Exchange",0]],"ТШ 120_модернизация ММ":[[8,9,"ESSE Exchange",0],[10,6,"ESSE Exchange",0]],"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,8,"ESSE Exchange М",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Exchange М",0]]},"Москва Восток BTR":{"Жираф 80 ММ,ГМ":[[1,14,"ESSE Super Slim Blue",0],[2,13,"ESSE Exchange",0]],"Жираф БАТ 105 ММ":[[3,3,"ESSE Super Slim Blue",1],[3,3,"ESSE Exchange",1]],"ТШ 120_модернизация ММ":[[10,7,"ESSE Super Slim Blue",0],[10,9,"ESSE Exchange",0]],"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Menthol",1],[5,8,"ESSE Super Slim One",1],[5,8,"ESSE Exchange М",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Super Slim Menthol",0],[4,14,"ESSE Super Slim One",0],[5,12,"ESSE Exchange М",0]]},"Мурманск":{"ТШ Новая ГК 56 ММ":[[6,8,"Bohem Cavana Demi",1],[7,7,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Bohem Cavana Demi",0],[5,13,"Blooming Super Slim Blue",0]]},"Новосибирск Садовый (новый)":{"ТШ Новая ГК 56 ММ":[[6,7,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,13,"Blooming Super Slim Blue",0],[4,14,"Garage Classic",0]]},"Омск BTR":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Super Slim Blue",1],[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,13,"ESSE Super Slim Blue",0],[4,14,"Blooming Super Slim Blue",0],[5,12,"Garage Classic",0]]},"Орел (Хардиково)":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Оренбург Ленина":{"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Exchange",1],[6,8,"Bohem Cavana Demi",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Bohem Cavana Demi",0]]},"Пенза":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[7,7,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Первоуральск":{"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Exchange",1],[5,7,"Blooming Super Slim Blue",1],[5,8,"Simple Basic Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Exchange",0],[4,12,"Blooming Super Slim Blue",0],[4,13,"Simple Basic Blue",0]]},"Пермь":{"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Exchange",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Garage Classic",0]]},"Ростов-на-Дону BTR":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,7,"ESSE Exchange",1],[5,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Exchange М",0],[4,14,"Blooming Super Slim Blue",0],[5,12,"Simple Basic Blue",0]]},"Славянск-на-Кубани":{"Жираф 80 ММ,ГМ":[[1,13,"ESSE Super Slim Blue",0],[1,14,"ESSE Exchange",0]],"Жираф БАТ 105 ММ":[[3,2,"ESSE Super Slim Blue",0],[3,3,"ESSE Exchange",1]],"ТШ 120_модернизация ММ":[[8,9,"ESSE Super Slim Blue",0],[10,6,"ESSE Super Slim Blue",0],[10,7,"ESSE Exchange",0]],"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Exchange М",0],[4,14,"Blooming Super Slim Blue",0],[5,12,"Simple Basic Blue",0]]},"Смоленск":{"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Exchange",1],[6,8,"Blooming Super Slim Blue",1],[6,8,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Стерлитамак":{"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Exchange",1],[6,8,"Bohem Cavana Demi",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Bohem Cavana Demi",0]]},"Сургут":{"ТШ Новая ГК 56 ММ":[[6,8,"Bohem Cavana Demi",1],[7,7,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Bohem Cavana Demi",0],[5,13,"Blooming Super Slim Blue",0]]},"Тамбов":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Super Slim Blue",1],[6,8,"Blooming Super Slim Blue",1],[7,7,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"ESSE Super Slim Blue",0],[5,13,"Blooming Super Slim Blue",0],[5,14,"Garage Classic",0]]},"Тольятти (новый)":{"ТШ Новая ГК 56 ММ":[[6,8,"Bohem Cavana Demi",1],[6,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Bohem Cavana Demi",0],[5,13,"Blooming Super Slim Blue",0]]},"Тула":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,8,"ESSE Exchange",1],[5,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"Blooming Super Slim Blue",0]]},"Тюмень":{"ТШ Новая ГК 56 ММ":[[6,7,"ESSE Exchange",1],[6,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Blooming Super Slim Blue",0]]},"Челябинск BTR":{"ТШ Новая ГК 56 ММ":[[6,8,"ESSE Exchange",1],[6,8,"Bohem Cavana Demi",1]],"ТШ ТБ 144 ММ,ГМ":[[4,14,"ESSE Exchange",0],[5,12,"Bohem Cavana Demi",0]]},"Шахты":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,7,"ESSE Exchange",1],[5,8,"ESSE Exchange М",1],[5,8,"Blooming Super Slim Blue",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"ESSE Exchange М",0],[4,14,"Blooming Super Slim Blue",0],[5,12,"Simple Basic Blue",0]]},"Шушары (а)":{"ТШ 72 (в зону КСО) ММ,ГМ":[[5,5,"ESSE Super Slim Blue",1]],"ТШ Новая ГК 56 ММ":[[5,7,"ESSE Super Slim Blue",1],[5,8,"ESSE Exchange",1],[5,8,"Bohem Cavana Demi",1]],"ТШ ТБ 144 ММ,ГМ":[[3,14,"ESSE Super Slim Blue",0],[4,12,"ESSE Exchange",0],[4,13,"Bohem Cavana Demi",0]]},"Энгельс":{"ТШ Новая ГК 56 ММ":[[6,8,"Blooming Super Slim Blue",1],[7,7,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[5,12,"Blooming Super Slim Blue",0],[5,13,"Garage Classic",0]]},"Ярославль":{"ТШ Новая ГК 56 ММ":[[5,8,"ESSE Exchange",1],[6,7,"Blooming Super Slim Blue",1],[6,7,"Garage Classic",1]],"ТШ ТБ 144 ММ,ГМ":[[4,12,"ESSE Exchange",0],[4,13,"Blooming Super Slim Blue",0],[4,14,"Garage Classic",0]]}},"grid":{"ТШ ТБ 144 ММ,ГМ":[8,18],"ТШ Новая ГК 56 ММ":[7,8],"ТШ 120_модернизация ММ":[10,12],"ТШ 72 (в зону КСО) ММ,ГМ":[8,9],"Жираф 80 ММ,ГМ":[4,20],"Жираф БАТ 105 ММ":[3,35]},"reg":[["ДФО","Магаданская обл",1,["Новосибирск Садовый (новый)"]],["ПФО","Башкортостан Респ",639,["Стерлитамак","Оренбург Ленина"]],["ПФО","Кировская обл",268,["Киров","Ижевск","Зеленодольск"]],["ПФО","Марий Эл Респ",117,["Зеленодольск"]],["ПФО","Мордовия Респ",166,["Пенза","Тольятти (новый)"]],["ПФО","Нижегородская обл",534,["Дзержинск","Ярославль"]],["ПФО","Оренбургская обл",365,["Оренбург Ленина","Стерлитамак"]],["ПФО","Пензенская обл",263,["Пенза","Тольятти (новый)"]],["ПФО","Пермский край",555,["Пермь","Ижевск","Первоуральск"]],["ПФО","Самарская обл",639,["Тольятти (новый)"]],["ПФО","Саратовская обл",540,["Энгельс","Пенза","Ерзовка","Тольятти (новый)"]],["ПФО","Татарстан Респ",691,["Зеленодольск","Ижевск","Первоуральск"]],["ПФО","Удмуртия Респ",330,["Ижевск","Зеленодольск"]],["ПФО","Ульяновская обл",237,["Тольятти (новый)"]],["ПФО","Чувашия Респ",223,["Зеленодольск"]],["СЗФО","Архангельская обл",208,["Ярославль","Киров"]],["СЗФО","Вологодская обл",247,["Ярославль"]],["СЗФО","Карелия Респ",157,["Колпино","Мурманск","Ярославль"]],["СЗФО","Коми Респ",175,["Киров","Зеленодольск"]],["СЗФО","Ленинградская обл",538,["Колпино","Шушары (а)","Великий Новгород"]],["СЗФО","Мурманская обл",167,["Мурманск"]],["СЗФО","Новгородская обл",138,["Великий Новгород","Колпино"]],["СЗФО","Псковская обл",162,["Великий Новгород","Колпино"]],["СЗФО","Санкт-Петербург г",690,["Шушары (а)","Колпино","Великий Новгород"]],["СКФО","Дагестан Респ",80,["Астрахань Тинаки"]],["СКФО","Ингушетия Респ",8,["Лермонтов"]],["СКФО","Кабардино-Балкарская Респ",70,["Лермонтов"]],["СКФО","Карачаево-Черкесия",39,["Лермонтов","Краснодар Индустриальный"]],["СКФО","РСО-Алания",70,["Лермонтов","Краснодар Индустриальный"]],["СКФО","Ставропольский край",453,["Лермонтов","Кропоткин","Краснодар Индустриальный"]],["СФО","Алтай Респ",15,["Новосибирск Садовый (новый)"]],["СФО","Алтайский край",198,["Новосибирск Садовый (новый)","Кемерово"]],["СФО","Иркутская обл",45,["Кемерово"]],["СФО","Кемеровская обл",370,["Кемерово","Новосибирск Садовый (новый)"]],["СФО","Красноярский край",192,["Кемерово","Новосибирск Садовый (новый)"]],["СФО","Новосибирская обл",375,["Новосибирск Садовый (новый)"]],["СФО","Омская обл",341,["Омск BTR","Новосибирск Садовый (новый)"]],["СФО","Томская обл",97,["Кемерово","Сургут"]],["СФО","Хакасия Респ",20,["Кемерово","Новосибирск Садовый (новый)"]],["УФО","Курганская обл",89,["Тюмень","Челябинск BTR","Первоуральск"]],["УФО","Свердловская обл",797,["Первоуральск","Тюмень"]],["УФО","Тюменская обл",364,["Тюмень","Первоуральск"]],["УФО","Ханты-Мансийский АО",344,["Сургут","Первоуральск"]],["УФО","Челябинская обл",578,["Челябинск BTR","Первоуральск","Стерлитамак"]],["УФО","Ямало-Ненецкий АО",95,["Сургут","Киров"]],["ЦФО","Белгородская обл",287,["Воронеж","Тула"]],["ЦФО","Брянская обл",223,["Смоленск","Тула"]],["ЦФО","Владимирская обл",224,["Дзержинск","Иваново","Ярославль","Дмитров"]],["ЦФО","Воронежская обл",454,["Воронеж","Тула"]],["ЦФО","Ивановская обл",241,["Иваново","Ярославль"]],["ЦФО","Калужская обл",207,["Тула","Дмитров"]],["ЦФО","Костромская обл",79,["Ярославль"]],["ЦФО","Курская обл",215,["Орел (Хардиково)","Тула"]],["ЦФО","Липецкая обл",214,["Воронеж","Тула"]],["ЦФО","Москва г",828,["Москва Восток BTR","Коломна","Дмитров","Сургут","Воронеж","Ростов-на-Дону BTR","Кемерово","Зеленодольск","Новосибирск Садовый (новый)","Дзержинск","Шахты","Тольятти (новый)","Тюмень","Колпино","Кропоткин","Тамбов","Орел (Хардиково)","Славянск-на-Кубани","Лермонтов","Ижевск","Киров","Ярославль","Ерзовка","Стерлитамак","Оренбург Ленина","Омск BTR","Тула","Пенза","Первоуральск","Адыгея (а)","Великий Новгород","Краснодар Индустриальный","Челябинск BTR","Астрахань Тинаки"]],["ЦФО","Московская обл",1452,["Коломна","Дмитров","Москва Восток BTR","Колпино","Тула","Кемерово","Ярославль","Зеленодольск","Тюмень","Дзержинск","Ростов-на-Дону BTR","Воронеж","Кропоткин","Ижевск","Пермь","Челябинск BTR","Стерлитамак","Тольятти (новый)","Новосибирск Садовый (новый)","Иваново","Адыгея (а)","Орел (Хардиково)","Шахты","Киров","Сургут","Тамбов","Лермонтов","Ерзовка","Астрахань Тинаки","Омск BTR","Смоленск","Великий Новгород","Первоуральск"]],["ЦФО","Орловская обл",148,["Орел (Хардиково)","Тула"]],["ЦФО","Рязанская обл",168,["Тамбов","Тула"]],["ЦФО","Смоленская обл",207,["Смоленск","Тула"]],["ЦФО","Тамбовская обл",215,["Тамбов","Тула"]],["ЦФО","Тверская обл",279,["Дмитров","Ярославль"]],["ЦФО","Тульская обл",237,["Тула","Дмитров"]],["ЦФО","Ярославская обл",302,["Ярославль"]],["ЮФО","Адыгея Респ",87,["Кропоткин","Славянск-на-Кубани","Адыгея (а)","Краснодар Индустриальный"]],["ЮФО","Астраханская обл",208,["Астрахань Тинаки","Ерзовка"]],["ЮФО","Волгоградская обл",524,["Ерзовка","Энгельс"]],["ЮФО","Калмыкия Респ",31,["Астрахань Тинаки","Ерзовка","Кропоткин"]],["ЮФО","Краснодарский край",1452,["Краснодар Индустриальный","Славянск-на-Кубани","Кропоткин","Адыгея (а)"]],["ЮФО","Ростовская обл",975,["Ростов-на-Дону BTR","Шахты"]],["ДФО","Амурская обл",293,["Магнит не представлен"]],["ДФО","Бурятия Респ",137,["Магнит не представлен"]],["ДФО","Еврейская АО",68,["Магнит не представлен"]],["ДФО","Забайкальский край",199,["Магнит не представлен"]],["ДФО","Камчатский край",87,["Магнит не представлен"]],["ДФО","Приморский край",1084,["Магнит не представлен"]],["ДФО","Саха (Якутия) Респ",110,["Магнит не представлен"]],["ДФО","Сахалинская обл",163,["Магнит не представлен"]],["ДФО","Хабаровский край",1298,["Магнит не представлен"]],["СЗФО","Калининградская обл",932,["Магнит не представлен"]],["СЗФО","Ненецкий АО",19,["Магнит не представлен"]],["СЗФО","Череповецкая обл",578,["Магнит не представлен"]],["СКФО","Чеченская Респ",1,["Магнит не представлен"]],["СФО","Тыва Респ",25,["Магнит не представлен"]],["ЮФО","Крым Респ",922,["Магнит не представлен"]],["ЮФО","Севастополь",1,["Магнит не представлен"]]],"places":218,"built":"17.12.2026"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS='ktg-magnit-learn-v1';
+const st=Object.assign({m1:0,m2:0,m3:0,test:0,score:null},JSON.parse(localStorage.getItem(LS)||'{}'));
+const save=()=>localStorage.setItem(LS,JSON.stringify(st));
+const P=Object.fromEntries(D.sku.map(s=>[s.sku,s]));
+const img=s=>'assets/'+P[s].img+'.jpg';
+const EQN={"ТШ ТБ 144 ММ,ГМ":"Табачный шкаф 144","ТШ Новая ГК 56 ММ":"Шкаф «Новая ГК» 56","ТШ 120_модернизация ММ":"Табачный шкаф 120","ТШ 72 (в зону КСО) ММ,ГМ":"Шкаф у КСО 72","Жираф 80 ММ,ГМ":"«Жираф» 80","Жираф БАТ 105 ММ":"«Жираф» 105"};
+const EQORDER=Object.keys(EQN);
+const RCS=Object.keys(D.rc).sort((a,b)=>a.localeCompare(b,'ru'));
+const foot=`<div class="foot">Прототип курса от ${D.built}. Материал для внутреннего обучения персонала, не реклама. Источники: планограмма сети «Магнит» (адресный файл «РЦ · оборудование · полка · место · SKU» от 30.11.2026); справочник SKU KT&amp;G; рейтинг SKU — продажи KT&amp;G в сети «Магнит» за 06–11.2026 в пачках. Счёт полок — сверху вниз, мест — слева направо, как в файле планограмм KT&amp;G от 08.12.2026.</div>`;
+
+function nav(n){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===n));window.scrollTo(0,0)}
+
+/* ---------- Главная ---------- */
+function home(){
+ nav('home');
+ const done=['m1','m2','m3'].filter(k=>st[k]).length+(st.test?1:0);
+ const M=[['m1','Продукция KT&G','9 SKU из планограммы Магнита: как выглядят, чем отличаются, какие главные.'],
+          ['m2','Выкладка по планограмме','Как найти планограмму своего РЦ, опознать шкаф и поставить пачки на свои места.'],
+          ['m3','Фото на выходе и отчёт','Какие фото сделать после выкладки и как отправить отчёт о визите.']];
+ $('#app').innerHTML=`<h1>Обучение KT&amp;G для сети «Магнит»</h1>
+ <p class="lead">Для сотрудников и исполнителей, которые обслуживают табачную полку в магазинах «Магнит». Три модуля по 5–7 минут, в конце каждого — короткая проверка, в конце курса — итоговый тест.</p>
+ <div class="card"><b>Прогресс: ${done} из 4</b><div class="prog"><i style="width:${done*25}%"></i></div>
+ <span style="font-size:12.5px;color:var(--mut)">Прогресс хранится в этом браузере.</span></div>
+ <div class="mods">${M.map((m,i)=>`<a class="mod ${st[m[0]]?'done':''}" href="#/${m[0]}"><div class="n">${st[m[0]]?'✓':i+1}</div><b>${m[1]}</b><span>${m[2]}</span><div class="st">${st[m[0]]?'Пройден':'Начать →'}</div></a>`).join('')}</div>
+ <div class="card"><h2>Что нужно сделать на каждом визите</h2><ol class="steps">
+  <li><b>Знать продукцию</b><span>Опознать 9 SKU KT&amp;G по пачке и знать, какие из них главные.</span></li>
+  <li><b>Обеспечить выкладку по планограмме</b><span>Каждый SKU стоит на своём месте в шкафу, пушер заполнен, ценник свой.</span></li>
+  <li><b>Зафиксировать выкладку на выходе</b><span>Сделать общий и крупный снимок после выкладки и отправить отчёт.</span></li></ol></div>
+ <div class="card"><h2>Цифры курса</h2><table class="eqt">
+  <tr><td>SKU KT&amp;G в планограмме Магнита</td><td><b>${D.sku.length}</b></td></tr>
+  <tr><td>Распределительных центров (РЦ) со своей раскладкой</td><td><b>${RCS.length}</b></td></tr>
+  <tr><td>Типов оборудования</td><td><b>${EQORDER.length}</b></td></tr>
+  <tr><td>Адресных мест KT&amp;G во всех планограммах</td><td><b>${D.places}</b></td></tr></table></div>
+ <a class="btn" href="#/${['m1','m2','m3'].find(k=>!st[k])||'test'}">${done?'Продолжить':'Начать курс'} →</a>${foot}`;
+}
+
+/* ---------- Квиз ---------- */
+function quiz(id,qs,onPass,need){
+ need=need||qs.length;
+ const ans={};
+ const el=$('#'+id);
+ el.innerHTML=qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="ex">${q.e||''}</div></div>`).join('')+
+ `<button class="btn" id="${id}-chk" disabled>Проверить</button><div id="${id}-res"></div>`;
+ el.querySelectorAll('.q').forEach(qd=>{const i=+qd.dataset.i;qd.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   if(el.dataset.done)return;qd.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[i]=+b.dataset.j;
+   $('#'+id+'-chk').disabled=Object.keys(ans).length<qs.length;})});
+ $('#'+id+'-chk').onclick=()=>{
+  let ok=0;el.querySelectorAll('.q').forEach(qd=>{const i=+qd.dataset.i,a=qs[i].a;
+   qd.querySelectorAll('.opts button').forEach(b=>{const j=+b.dataset.j;if(j===a)b.classList.add('right');else if(j===ans[i])b.classList.add('wrong')});
+   qd.querySelector('.ex').classList.add('on');if(ans[i]===a)ok++;});
+  el.dataset.done=1;const pass=ok>=need;
+  $('#'+id+'-res').innerHTML=`<div class="res ${pass?'ok':'no'}">Верно ${ok} из ${qs.length}. ${pass?'Модуль засчитан.':'Нужно не меньше '+need+'. Посмотри пояснения и попробуй ещё раз.'}</div>`+
+   (pass?'':`<button class="btn sec" style="margin-top:10px" id="${id}-re">Пройти заново</button>`);
+  $('#'+id+'-chk').style.display='none';
+  if(pass)onPass(ok);else $('#'+id+'-re').onclick=()=>{delete el.dataset.done;quiz(id,qs,onPass,need)};
+ };
+}
+
+/* ---------- Модуль 1 ---------- */
+function m1(){
+ nav('m1');
+ const fam={};D.sku.forEach(s=>{(fam[s.brand]=fam[s.brand]||[]).push(s)});
+ $('#app').innerHTML=`<a class="back" href="#/">← К курсу</a><h1>Модуль 1. Продукция KT&amp;G</h1>
+ <p class="lead">Цель: за 3 секунды узнать каждую пачку KT&amp;G на полке Магнита и знать, какие SKU приоритетные.</p>
+ <div class="card"><h2>Компания и бренды</h2>
+ <p style="margin-top:0;font-size:14px">KT&amp;G — южнокорейский производитель табачной продукции. В планограмме Магнита — ${D.sku.length} SKU пяти брендов. Главный бренд — ESSE: тонкие сигареты длиной 100 мм.</p>
+ <div class="fams">${Object.entries(fam).map(([b,l])=>`<div><b>${esc(b)}</b><span>${l.length} SKU · ${esc(l[0].seg)}</span></div>`).join('')}</div></div>
+ <div class="card"><h2>Как читать карточку SKU</h2><table class="eqt">
+  <tr><td><b>Формат</b></td><td>длина сигареты и толщина: <b>SS</b> — суперслим (самые тонкие), <b>S</b> — слим / деми, <b>R</b> — обычная толщина. Цифра — длина, мм.</td></tr>
+  <tr><td><b>Вкус</b></td><td><b>классический</b> — без ароматизации; <b>ароматизированный</b> — со вкусовой добавкой.</td></tr>
+  <tr><td><b>Ценовой сегмент</b></td><td>как SKU позиционирован по цене: от «высокого» до «доступного». Точную цену бери с ценника и пачки — она меняется.</td></tr>
+  <tr><td><b>Код Магнита</b></td><td>код товара в системе сети — он же в планограмме. По нему ищи товар в ценниках и остатках магазина.</td></tr>
+  <tr><td><b>Приоритет</b></td><td>место SKU в продажах KT&amp;G в Магните за 06–11.2026. ТОП-3 — главные: их отсутствие на полке стоит дороже всего.</td></tr></table></div>
+ <div class="card"><h2>${D.sku.length} SKU планограммы Магнита</h2><div class="skus">${D.sku.map(s=>`<div class="sku">
+  ${s.rank<=3?`<span class="badge top">ТОП-${s.rank} в Магните</span>`:`<span class="badge g top">№${s.rank} в Магните</span>`}
+  <img src="${img(s.sku)}" alt="${esc(s.sku)}" loading="lazy"><div class="nm">${esc(s.sku)}</div><div class="mg">в Магните: «${esc(s.mname)}»</div>
+  <dl><dt>Формат</dt><dd>${esc(s.fmt)}</dd><dt>Вкус</dt><dd>${esc(s.flav)}</dd><dt>Сегмент</dt><dd>${esc(s.seg)}</dd><dt>Код Магнита</dt><dd>${s.code}</dd><dt>Есть в РЦ</dt><dd>${s.rcN} из ${RCS.length} РЦ</dd></dl></div>`).join('')}</div></div>
+ <div class="card"><h2>Как не перепутать</h2><ol class="steps">
+  <li><b>ESSE Super Slim: Blue, One, Menthol</b><span>Одна линейка: белая пачка, отличаются цветом полос и надписью под логотипом — синие полосы и BLUE, серые и ONE, бирюзово-зелёные и MENTHOL.</span></li>
+  <li><b>ESSE Exchange и Exchange М</b><span>Exchange — голубая пачка, №1 KT&amp;G в Магните. Exchange М — жёлтая пачка с буквой M, у сети называется «Эксченж Манго». Это отдельный SKU и отдельное место в шкафу.</span></li>
+  <li><b>Blooming и Simple</b><span>Доступный сегмент. Blooming Super Slim Blue — №3 в Магните и есть в планограммах 26 из 39 РЦ — больше, чем любой другой SKU.</span></li>
+  <li><b>Bohem Cavana Demi и Garage Classic</b><span>Не суперслимы: Bohem Cavana — жёлто-коричневая пачка с надписью DEMI, Garage — пачка «под джинсу» с надписью «Гараж» на кириллице. В планограмме они часто стоят отдельно от ESSE — сверяйся с адресом места.</span></li></ol></div>
+ <div class="card"><h2>Проверка</h2><div id="q1"></div></div>
+ <div class="next"><a class="btn sec" href="#/">← Курс</a><a class="btn" href="#/m2">Модуль 2 →</a></div>${foot}`;
+ quiz('q1',[
+  {q:'Какой SKU KT&G продаётся в Магните больше всех?',o:['ESSE Super Slim Blue','ESSE Exchange','Blooming Super Slim Blue','Bohem Cavana Demi'],a:1,e:'ESSE Exchange — №1, на него приходится больше половины продаж KT&G в сети.'},
+  {q:'Что означает «SS» в формате?',o:['Специальная серия','Суперслим — самая тонкая сигарета','Сигареты с фильтром','Сезонная поставка'],a:1,e:'SS — суперслим. Все ESSE в Магните — суперслимы 100 мм.'},
+  {q:'Exchange М и Exchange — это…',o:['Один SKU, разная упаковка','Два разных SKU, у каждого своё место в шкафу','Exchange М — только для гипермаркетов','Exchange М сняли с продаж'],a:1,e:'Это два разных SKU. У Магнита Exchange М называется «Эксченж Манго».'},
+  {q:'Где брать точную цену SKU?',o:['Из этого курса','С ценника и пачки в магазине','У покупателя','Цена во всех магазинах одинаковая'],a:1,e:'Цены меняются, поэтому курс их не даёт: сверяй ценник с пачкой.'}
+ ],()=>{st.m1=1;save()},3);
+}
+
+/* ---------- Модуль 2 ---------- */
+let sel={rc:RCS.includes('Дмитров')?'Дмитров':RCS[0],eq:null};
+function gridHTML(eq,places,cls){
+ const [R,C]=D.grid[eq];const map={};
+ places.forEach(p=>{(map[p[0]+'-'+p[1]]=map[p[0]+'-'+p[1]]||[]).push(p)});
+ let h=`<table class="g ${cls||''}"><tr><th></th>${Array.from({length:C},(_,c)=>`<th>${c+1}</th>`).join('')}</tr>`;
+ for(let r=1;r<=R;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=C;c++){const m=map[r+'-'+c];
+  h+=m&&!cls?`<td class="k ${m.some(x=>x[3])?'t':''}" title="${esc(m.map(x=>x[2]).join(' / '))}">${m.length>1?m.length:'★'}</td>`:`<td data-k="${r}-${c}"></td>`;}h+='</tr>';}
+ return h+'</table>';
+}
+function pogView(){
+ const eqs=EQORDER.filter(e=>D.rc[sel.rc][e]);if(!eqs.includes(sel.eq))sel.eq=eqs[0];
+ const pl=D.rc[sel.rc][sel.eq].slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const [R,C]=D.grid[sel.eq];
+ $('#pog').innerHTML=`<div class="eqs">${eqs.map(e=>`<button class="chip ${e===sel.eq?'on':''}" data-e="${esc(e)}">${EQN[e]}</button>`).join('')}</div>
+ <div style="font-size:13px;margin-bottom:6px"><b>${EQN[sel.eq]}</b> · ${R*C} мест: ${C} в ряду × ${R} полок · мест KT&amp;G: ${new Set(pl.map(p=>p[0]+'-'+p[1])).size}</div>
+ <div class="gridwrap">${gridHTML(sel.eq,pl)}</div>
+ <div class="legend"><span><i style="background:var(--o)"></i>место KT&amp;G</span><span><i style="background:repeating-linear-gradient(45deg,#F25B21,#F25B21 3px,#F7884F 3px,#F7884F 6px)"></i>место с признаком сети «торец»</span><span><i style="background:#E4E4E4"></i>чужой товар</span><span>цифра в ячейке — сколько SKU на одном месте</span></div>
+ <table class="pl"><tr><th>Полка</th><th>Место</th><th>SKU</th></tr>${pl.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}${p[3]?' <span class="badge g">торец</span>':''}</td><td><img src="${img(p[2])}" alt="">${esc(p[2])}</td></tr>`).join('')}</table>`;
+ document.querySelectorAll('#pog .chip').forEach(b=>b.onclick=()=>{sel.eq=b.dataset.e;pogView()});
+}
+function practice(){
+ const rc='Дмитров',eq='ТШ ТБ 144 ММ,ГМ';const pl=(D.rc[rc]||{})[eq];if(!pl){$('#prac').innerHTML='';return}
+ const need=new Set(pl.map(p=>p[0]+'-'+p[1]));const got=new Set();let miss=0;
+ $('#prac').innerHTML=`<p style="margin-top:0;font-size:14px">Перед тобой табачный шкаф 144 в магазине РЦ Дмитров. Мест KT&amp;G — <b>${need.size}</b>. Нажми на каждое место, где по планограмме должны стоять наши пачки. Подсказка — таблица выше (выбери РЦ Дмитров).</p>
+ <div class="gridwrap">${gridHTML(eq,[], 'pr')}</div><div id="pracres" class="legend"></div>`;
+ const upd=()=>{$('#pracres').innerHTML=`Найдено ${got.size} из ${need.size} · промахов ${miss}`;
+  if(got.size===need.size){$('#pracres').innerHTML=`<div class="res ${miss<=2?'ok':'no'}" style="width:100%">Все ${need.size} мест найдены, промахов: ${miss}. ${miss<=2?'Отлично!':'Сверяйся с номером полки (сверху) и места (слева).'}</div>`;st.m2p=1;save();}};
+ document.querySelectorAll('#prac td[data-k]').forEach(td=>td.onclick=()=>{const k=td.dataset.k;if(got.size===need.size||td.className)return;
+  if(need.has(k)){td.className='hit';td.textContent='✓';got.add(k)}else{td.className='miss';miss++;setTimeout(()=>{td.className='';},600)}upd();});
+ upd();
+}
+function m2(){
+ nav('m2');
+ const regs=D.reg.slice().sort((a,b)=>a[1].localeCompare(b[1],'ru'));
+ $('#app').innerHTML=`<a class="back" href="#/">← К курсу</a><h1>Модуль 2. Выкладка по планограмме Магнита</h1>
+ <p class="lead">Цель: каждый SKU KT&amp;G стоит на своём адресном месте, пушер заполнен, ценник свой.</p>
+ <div class="toc"><a href="#m2a">Как устроена планограмма</a><a href="#m2b">Оборудование</a><a href="#m2c">Найди свою планограмму</a><a href="#m2d">Порядок выкладки</a><a href="#m2e">Практика</a></div>
+ <div class="card" id="m2a"><h2>Как устроена планограмма Магнита</h2>
+ <p style="margin-top:0;font-size:14px">Магнит задаёт не картинку шкафа, а <b>адрес</b> каждой пачки: <b>РЦ → оборудование → полка → место → SKU</b>. Раскладка зависит от распределительного центра (РЦ), который снабжает магазин: в Магните ${RCS.length} РЦ, и у одного и того же шкафа в разных РЦ наши места могут отличаться.</p>
+ <div class="warn">Полки считаем <b>сверху вниз</b>, места на полке — <b>слева направо</b>, стоя лицом к шкафу.</div></div>
+ <div class="card" id="m2b"><h2>Шесть типов оборудования</h2><p style="margin-top:0;font-size:14px">Тип шкафа узнаёшь по числу мест: посчитай пушеры в ряду и полки.</p>
+ <table class="eqt"><tr><th>Оборудование</th><th>Мест</th><th>В ряду × полок</th><th>РЦ с нашими местами</th></tr>
+ ${EQORDER.map(e=>`<tr><td><b>${EQN[e]}</b><br><span style="font-size:11.5px;color:var(--mut)">${esc(e)}</span></td><td>${D.grid[e][0]*D.grid[e][1]}</td><td>${D.grid[e][1]} × ${D.grid[e][0]}</td><td>${RCS.filter(r=>D.rc[r][e]).length}</td></tr>`).join('')}</table></div>
+ <div class="card" id="m2c"><h2>Найди планограмму своего магазина</h2>
+ <div class="flt"><select id="reg"><option value="">Регион (подскажет РЦ)…</option>${regs.map(r=>`<option value="${esc(r[1])}">${esc(r[1])}</option>`).join('')}</select>
+ <select id="rc">${RCS.map(r=>`<option ${r===sel.rc?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+ <div id="reghint" class="legend"></div><div id="pog"></div></div>
+ <div class="card" id="m2d"><h2>Порядок выкладки на визите</h2><ol class="steps">
+  <li><b>Определи оборудование</b><span>Посчитай места в ряду и полки, найди тип в таблице выше.</span></li>
+  <li><b>Открой планограмму РЦ своего магазина</b><span>РЦ указан в задании на визит. Если в регионе несколько РЦ — уточни у администратора магазина.</span></li>
+  <li><b>Найди наши места</b><span>Полка — сверху вниз, место — слева направо. Сверь, что на месте стоит нужный SKU.</span></li>
+  <li><b>Выложи</b><span>Пачки — лицевой стороной к покупателю, пушер заполнен до конца, без пустых мест. Начинай с ТОП-3: Exchange, Super Slim Blue, Blooming.</span></li>
+  <li><b>Проверь ценник</b><span>Ценник под пачкой соответствует SKU и коду Магнита.</span></li>
+  <li><b>Чужой товар на нашем месте или пусто?</b><span>Сам чужой товар не переставляй: сделай фото и сообщи администратору магазина, отметь в отчёте.</span></li></ol></div>
+ <div class="card" id="m2e"><h2>Практика: найди наши места</h2><div id="prac"></div></div>
+ <div class="card"><h2>Проверка</h2><div id="q2"></div></div>
+ <div class="next"><a class="btn sec" href="#/m1">← Модуль 1</a><a class="btn" href="#/m3">Модуль 3 →</a></div>${foot}`;
+ const hint=()=>{const r=D.reg.find(x=>x[1]===$('#reg').value);if(!r){$('#reghint').innerHTML='';return}
+  const l=r[3].filter(x=>D.rc[x]);$('#reghint').innerHTML=l.length?`Регион обслуживают РЦ: ${l.map(x=>`<button class="chip" data-r="${esc(x)}">${esc(x)}</button>`).join(' ')}`:'Для этого региона планограммы нет.';
+  document.querySelectorAll('#reghint .chip').forEach(b=>b.onclick=()=>{sel.rc=b.dataset.r;$('#rc').value=sel.rc;pogView()});
+  if(l.length){sel.rc=l[0];$('#rc').value=sel.rc;pogView()}};
+ $('#reg').onchange=hint;$('#rc').onchange=()=>{sel.rc=$('#rc').value;pogView()};
+ pogView();practice();
+ quiz('q2',[
+  {q:'От чего зависит, где в шкафу стоят пачки KT&G в конкретном Магните?',o:['От желания администратора','От РЦ, который снабжает магазин, и типа шкафа','Везде одинаково','От дня недели'],a:1,e:'Адрес места задаёт планограмма РЦ для конкретного оборудования.'},
+  {q:'Как считаются полки и места?',o:['Полки снизу вверх, места справа налево','Полки сверху вниз, места слева направо','Как удобно','По номерам ценников'],a:1,e:'Полки — сверху вниз, места — слева направо, стоя лицом к шкафу.'},
+  {q:'Шкаф: 8 мест в ряду и 7 полок. Что это за оборудование?',o:['Табачный шкаф 144','Шкаф «Новая ГК» 56','«Жираф» 80','Шкаф у КСО 72'],a:1,e:'8 × 7 = 56 мест — «Новая ГК» 56.'},
+  {q:'На месте KT&G стоит чужая пачка. Что делаешь?',o:['Убираю чужую пачку под прилавок','Ничего не делаю','Фотографирую, сообщаю администратору и отмечаю в отчёте','Ставлю нашу пачку на чужое место'],a:2,e:'Чужой товар сам не трогаем: фиксируем и сообщаем.'}
+ ],()=>{st.m2=1;save()},3);
+}
+
+/* ---------- Модуль 3 ---------- */
+function shot(kind){
+ const cab=(x,y,w,h,tilt)=>`<g transform="${tilt?'skewX(-14) translate(14,0)':''}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="#999"/>${[0,1,2,3,4].map(i=>`<line x1="${x}" x2="${x+w}" y1="${y+8+i*((h-8)/5)}" y2="${y+8+i*((h-8)/5)}" stroke="#ddd"/>`).join('')}<rect x="${x+w*.55}" y="${y+h*.42}" width="${w*.25}" height="${h*.12}" fill="#F25B21"/></g>`;
+ const S={
+  ok:`<rect width="120" height="90" fill="#eef"/>${cab(25,8,70,76)}`,
+  near:`<rect width="120" height="90" fill="#eef"/><rect x="5" y="5" width="110" height="80" fill="#fff" stroke="#999"/>${[0,1,2].map(i=>`<line x1="5" x2="115" y1="${30+i*25}" y2="${30+i*25}" stroke="#ccc"/>`).join('')}<rect x="35" y="35" width="50" height="18" fill="#F25B21"/><rect x="40" y="57" width="40" height="7" fill="#ffd"/><text x="60" y="63" font-size="6" text-anchor="middle">ценник</text>`,
+  cut:`<rect width="120" height="90" fill="#eef"/>${cab(40,-30,90,130)}`,
+  glare:`<rect width="120" height="90" fill="#eef"/>${cab(25,8,70,76)}<ellipse cx="62" cy="45" rx="26" ry="18" fill="#fff" opacity=".95"/>`,
+  tilt:`<rect width="120" height="90" fill="#eef"/>${cab(25,8,70,76,1)}`,
+  people:`<rect width="120" height="90" fill="#eef"/>${cab(25,8,70,76)}<circle cx="58" cy="40" r="12" fill="#c9a"/><rect x="40" y="52" width="36" height="38" rx="8" fill="#c9a"/>`
+ };return `<svg viewBox="0 0 120 90">${S[kind]}</svg>`;
+}
+let rep={};
+function m3(){
+ nav('m3');rep={photos:[],sku:{}};
+ $('#app').innerHTML=`<a class="back" href="#/">← К курсу</a><h1>Модуль 3. Фото на выходе и отчёт</h1>
+ <p class="lead">Цель: фото после выкладки доказывает, что полка соответствует планограмме. По нему проверяют визит — без фото визит не засчитывается.</p>
+ <div class="card"><h2>Когда снимать</h2><ol class="steps">
+  <li><b>После выкладки, перед уходом из магазина</b><span>Это фото «на выходе» — итог визита. Снимай, когда всё выложено и ценники проверены.</span></li>
+  <li><b>Минимум два кадра на каждое оборудование</b><span>Общий план всего шкафа + крупный план зоны KT&amp;G с ценниками.</span></li>
+  <li><b>Отправь отчёт сразу</b><span>Не позже конца визита: отметь наличие каждого SKU планограммы и приложи фото.</span></li></ol></div>
+ <div class="card"><h2>Правильно и неправильно</h2><div class="shots">
+  <div class="shot ok">${shot('ok')}<b>✓ Общий план</b>шкаф целиком, ровно, по центру</div>
+  <div class="shot ok">${shot('near')}<b>✓ Крупный план</b>наши пачки и ценники читаются</div>
+  <div class="shot no">${shot('cut')}<b>✗ Обрезано</b>не видно верх и низ шкафа</div>
+  <div class="shot no">${shot('glare')}<b>✗ Блик</b>вспышка на стекле закрыла товар</div>
+  <div class="shot no">${shot('tilt')}<b>✗ Под углом</b>не посчитать полки и места</div>
+  <div class="shot no">${shot('people')}<b>✗ Люди в кадре</b>лица покупателей и сотрудников снимать нельзя</div></div>
+ <div class="two" style="margin-top:12px"><div class="do"><h3>Делай</h3><ul><li>Встань напротив центра шкафа, телефон вертикально и ровно.</li><li>Выключи вспышку, при блике сделай шаг в сторону.</li><li>Проверь резкость: название на пачке должно читаться.</li></ul></div>
+ <div class="dont"><h3>Не делай</h3><ul><li>Не снимай людей, кассу и документы магазина.</li><li>Не отправляй фото «на входе» вместо фото «на выходе».</li><li>Не используй старые фото и фото другого магазина.</li></ul></div></div></div>
+ <div class="card rf"><h2>Отчёт о визите (демо)</h2><div class="warn">Это демонстрация формы. В прототипе отчёт никуда не отправляется, фото остаются в твоём телефоне.</div>
+  <label>Код магазина Магнит</label><input type="text" id="r-code" inputmode="numeric" placeholder="например, 123456">
+  <label>РЦ магазина</label><select id="r-rc">${RCS.map(r=>`<option ${r===sel.rc?'selected':''}>${esc(r)}</option>`).join('')}</select>
+  <label>Оборудование</label><select id="r-eq"></select>
+  <label>Наличие SKU на своих местах после выкладки</label><div id="r-sku"></div>
+  <label>Чужой товар на местах KT&amp;G?</label><div class="yn" id="r-for"><button data-v="1">Да</button><button data-v="0">Нет</button></div>
+  <label>Фото на выходе (минимум 2: общий и крупный план)</label><label class="pick" style="margin:0">+ Сделать / выбрать фото<input type="file" id="r-ph" accept="image/*" capture="environment" multiple hidden></label><div class="ph" id="r-phv"></div>
+  <label>Комментарий</label><textarea id="r-com" rows="2" placeholder="что не удалось исправить и почему"></textarea>
+  <div style="margin-top:14px"><button class="btn" id="r-send" style="width:100%">Отправить отчёт</button></div><div id="r-res"></div></div>
+ <div class="card"><h2>Проверка</h2><div id="q3"></div></div>
+ <div class="next"><a class="btn sec" href="#/m2">← Модуль 2</a><a class="btn" href="#/test">Итоговый тест →</a></div>${foot}`;
+ const eqFill=()=>{const rc=$('#r-rc').value;const eqs=EQORDER.filter(e=>D.rc[rc][e]);$('#r-eq').innerHTML=eqs.map(e=>`<option value="${esc(e)}">${EQN[e]}</option>`).join('');skFill()};
+ const skFill=()=>{const pl=D.rc[$('#r-rc').value][$('#r-eq').value]||[];rep.sku={};
+  $('#r-sku').innerHTML=pl.map((p,i)=>`<div class="skr"><img src="${img(p[2])}" alt=""><div class="grow">${esc(p[2])}<small>полка ${p[0]}, место ${p[1]}</small></div><div class="yn" data-i="${i}"><button data-v="1">Есть</button><button data-v="0">Нет</button></div></div>`).join('');
+  document.querySelectorAll('#r-sku .yn').forEach(y=>y.querySelectorAll('button').forEach(b=>b.onclick=()=>{y.querySelectorAll('button').forEach(x=>x.className='');b.className='on'+b.dataset.v;rep.sku[y.dataset.i]=+b.dataset.v}))};
+ $('#r-rc').onchange=eqFill;$('#r-eq').onchange=skFill;eqFill();
+ document.querySelectorAll('#r-for button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#r-for button').forEach(x=>x.className='');b.className='on'+b.dataset.v;rep.foreign=+b.dataset.v});
+ $('#r-ph').onchange=e=>{[...e.target.files].forEach(f=>rep.photos.push(f));$('#r-phv').innerHTML=rep.photos.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')};
+ $('#r-send').onclick=()=>{
+  const pl=D.rc[$('#r-rc').value][$('#r-eq').value]||[];const err=[];
+  if(!/^\d{4,8}$/.test($('#r-code').value.trim()))err.push('код магазина (цифры)');
+  if(Object.keys(rep.sku).length<pl.length)err.push('наличие по всем SKU');
+  if(rep.foreign===undefined)err.push('ответ про чужой товар');
+  if(rep.photos.length<2)err.push('минимум 2 фото');
+  if(err.length){$('#r-res').innerHTML=`<div class="res no">Не заполнено: ${err.join(', ')}.</div>`;return}
+  const okN=Object.values(rep.sku).filter(v=>v).length;
+  $('#r-res').innerHTML=`<div class="res ok">Отчёт сформирован (демо). Соответствие планограмме: ${okN} из ${pl.length} SKU.</div><div class="sum">Магнит ${esc($('#r-code').value.trim())} · РЦ ${esc($('#r-rc').value)}
+${EQN[$('#r-eq').value]}
+${pl.map((p,i)=>`${rep.sku[i]?'✓':'✗'} п.${p[0]} м.${p[1]} ${p[2]}`).join('\n')}
+Чужой товар на наших местах: ${rep.foreign?'да':'нет'}
+Фото: ${rep.photos.length}${$('#r-com').value.trim()?'\nКомментарий: '+esc($('#r-com').value.trim()):''}</div>`;
+  st.m3r=1;save();
+ };
+ quiz('q3',[
+  {q:'Когда делается фото «на выходе»?',o:['Сразу как зашёл в магазин','После выкладки и проверки ценников, перед уходом','На следующий день','Когда попросит администратор'],a:1,e:'Фото на выходе — итог визита после всех исправлений.'},
+  {q:'Сколько кадров нужно минимум на каждое оборудование?',o:['Один любой','Два: общий план шкафа и крупный план зоны KT&G','Пять','Фото не обязательно'],a:1,e:'Общий план показывает шкаф и полки, крупный — наши пачки и ценники.'},
+  {q:'В кадр попал покупатель. Что делать?',o:['Отправить как есть','Переснять без людей','Замазать в редакторе','Попросить покупателя улыбнуться'],a:1,e:'Людей в кадре быть не должно — переснимаем.'},
+  {q:'На стекле шкафа сильный блик. Что делать?',o:['Включить вспышку','Сделать шаг в сторону, выключить вспышку и переснять','Снять под углом сверху','Отправить с комментарием'],a:1,e:'Блик убирается сменой точки съёмки без вспышки.'}
+ ],()=>{st.m3=1;save()},3);
+}
+
+/* ---------- Итоговый тест ---------- */
+function test(){
+ nav('test');
+ $('#app').innerHTML=`<a class="back" href="#/">← К курсу</a><h1>Итоговый тест</h1><p class="lead">8 вопросов по всем модулям. Зачёт — от 7 верных.</p>
+ ${st.test?`<div class="cert"><span class="badge ok">Курс пройден</span><b>Обучение KT&amp;G · Магнит</b>Результат итогового теста: ${st.score} из 8 · ${st.date}</div><div style="margin:12px 0"><button class="btn sec" id="t-re">Пройти тест заново</button></div>`:''}
+ <div class="card" id="tq"${st.test?' style="display:none"':''}><div id="qt"></div></div>${foot}`;
+ if(st.test)$('#t-re').onclick=()=>{$('#tq').style.display='';$('#t-re').parentNode.style.display='none'};
+ quiz('qt',[
+  {q:'Сколько SKU KT&G в планограмме Магнита?',o:['5','9','12','22'],a:1,e:'9 SKU пяти брендов: ESSE, Blooming, Bohem, Garage, Simple.'},
+  {q:'Какие три SKU — ТОП-3 KT&G в Магните?',o:['Bohem Cavana Demi, Garage Classic, Simple Basic Blue','ESSE Exchange, ESSE Super Slim Blue, Blooming Super Slim Blue','ESSE One, ESSE Menthol, Exchange М','Все одинаковые'],a:1,e:'Exchange, Super Slim Blue и Blooming Super Slim Blue.'},
+  {q:'Код товара Магнита нужен, чтобы…',o:['Позвонить в сеть','Найти SKU в планограмме, ценниках и остатках магазина','Узнать цену','Это внутренний код KT&G'],a:1,e:'Код сети связывает SKU с планограммой и ценником.'},
+  {q:'Адрес места в планограмме Магнита — это…',o:['Номер магазина','РЦ → оборудование → полка → место','Только номер полки','Цвет ценника'],a:1,e:'Планограмма Магнита — адресный список мест.'},
+  {q:'Шкаф: 18 мест в ряду, 8 полок. Это…',o:['Табачный шкаф 144','Табачный шкаф 120','«Жираф» 105','Шкаф у КСО 72'],a:0,e:'18 × 8 = 144.'},
+  {q:'Полка 3, место 14 — где это?',o:['3-я полка снизу, 14-е место справа','3-я полка сверху, 14-е место слева','14-я полка, 3-е место','Не важно'],a:1,e:'Полки сверху вниз, места слева направо.'},
+  {q:'Наш SKU закончился в магазине, место пустое. Что в отчёте?',o:['Отметить «Есть», чтобы не портить отчёт','Отметить «Нет» и написать причину в комментарии','Не отправлять отчёт','Поставить на место другой SKU KT&G и отметить «Есть»'],a:1,e:'Отчёт должен показывать факт — по нему принимают решения о поставке.'},
+  {q:'Что обязательно в отчёте о визите?',o:['Только комментарий','Наличие всех SKU планограммы и минимум 2 фото на выходе','Фото на входе','Селфи у шкафа'],a:1,e:'Наличие по каждому SKU + общий и крупный план после выкладки.'}
+ ],ok=>{st.test=1;st.score=ok;const d=new Date();st.date=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();save();setTimeout(test,1800)},7);
+}
+
+const R={'':home,'m1':m1,'m2':m2,'m3':m3,'test':test};
+function route(){const h=location.hash.replace(/^#\/?/,'');if(h.startsWith('m2')&&!R[h]){return}(R[h]||home)();}
+window.addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('.toc a');if(a){e.preventDefault();document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'})}});
+</script>
+</body>
+</html>
